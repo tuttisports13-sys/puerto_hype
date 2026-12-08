@@ -94,6 +94,27 @@ export function verify(token) {
 }
 
 /** Lo que el cliente puede ver de su propio pedido (sin datos de otros ni internos). */
+// Por qué Mercado Pago rechazó un pago (status_detail), en palabras para el cliente.
+const REJECT_REASONS = {
+  cc_rejected_insufficient_amount: 'La tarjeta no tiene saldo o límite suficiente.',
+  cc_rejected_call_for_authorize: 'Tu banco pide que autorices el pago: llámale o apruébalo en su app y vuelve a intentar.',
+  cc_rejected_high_risk: 'Mercado Pago lo frenó por seguridad. Intenta con otra tarjeta, en OXXO o por SPEI.',
+  rejected_high_risk: 'Mercado Pago lo frenó por seguridad. Intenta con otra tarjeta, en OXXO o por SPEI.',
+  cc_rejected_bad_filled_card_number: 'El número de tarjeta está mal escrito.',
+  cc_rejected_bad_filled_date: 'La fecha de vencimiento está mal escrita.',
+  cc_rejected_bad_filled_security_code: 'El código de seguridad (CVV) está mal escrito.',
+  cc_rejected_bad_filled_other: 'Algún dato de la tarjeta está mal escrito.',
+  cc_rejected_card_disabled: 'La tarjeta no está activada para compras en línea: actívala en la app de tu banco.',
+  cc_rejected_blacklist: 'Esta tarjeta no se puede usar. Intenta con otra o en OXXO / SPEI.',
+  cc_rejected_duplicated_payment: 'Ya habías hecho un pago igual hace poco. Revisa antes de volver a pagar.',
+  cc_rejected_max_attempts: 'Se pasaron los intentos permitidos. Usa otra tarjeta u otro método.',
+  cc_rejected_invalid_installments: 'Esta tarjeta no acepta esas mensualidades. Intenta en una sola exhibición.',
+  cc_rejected_card_type_not_allowed: 'Este tipo de tarjeta no se acepta. Intenta con otra.',
+  rejected_by_regulations: 'El pago no cumple las reglas de Mercado Pago. Intenta con otro método.',
+  cc_rejected_other_reason: 'Tu banco rechazó el pago sin dar motivo. Llámale o intenta con otra tarjeta.',
+};
+export const rejectReason = (detail) => (detail ? REJECT_REASONS[detail] || `Motivo de Mercado Pago: ${detail}` : '');
+
 export function publicView(o) {
   return {
     folio: o.folio,
@@ -105,5 +126,6 @@ export function publicView(o) {
     total: o.total,
     tracking: o.label && o.label.trackingNumber ? { number: o.label.trackingNumber, url: o.label.trackingUrl || '' } : null,
     allInStock: o.allInStock,
+    reason: o.status === 'rechazado' && o.payment ? rejectReason(o.payment.detail) : '',
   };
 }

@@ -480,7 +480,7 @@
       o.status === 'pendiente_pago' ? '<button type="button" class="btn btn-ghost btn-sm" data-oact="refresh">REVISAR PAGO</button>' : '',
       ['pendiente_pago', 'rechazado'].includes(o.status) ? '<button type="button" class="btn btn-danger btn-sm" data-oact="cancel">CANCELAR</button>' : '',
     ].join('');
-    const pago = o.payment ? ` · ${esc(o.payment.type || o.payment.method || '')}` : '';
+    const pago = o.payment ? ` · ${esc(o.payment.type || o.payment.method || '')}${o.payment.detail && o.payment.status !== 'approved' ? ` · <b style="color:#e5484d">${esc(o.payment.detail)}</b>` : ''}` : '';
     return `
       <article class="order card" data-folio="${esc(o.folio)}">
         <div class="order-head">

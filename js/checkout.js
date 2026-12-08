@@ -375,6 +375,7 @@
         <div class="ck-status-icon">${box[0]}</div>
         <h3>${box[1]}</h3>
         <p>${box[2]}</p>
+        ${o.reason ? `<p class="ck-reason"><b>Motivo:</b> ${esc(o.reason)}</p>` : ''}
         <div class="ck-folio">Folio <b>${esc(o.folio)}</b></div>
         ${track}
         <ul class="ck-lines">${lines}</ul>

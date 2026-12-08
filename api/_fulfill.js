@@ -28,7 +28,7 @@ export async function applyPayment(paymentId) {
       o.status = 'revisar';
       return true;
     }
-    o.payment = { id: String(p.id), status: p.status, method: p.payment_method_id || '', type: p.payment_type_id || '', amount: p.transaction_amount };
+    o.payment = { id: String(p.id), status: p.status, detail: p.status_detail || '', method: p.payment_method_id || '', type: p.payment_type_id || '', amount: p.transaction_amount };
     if (next === 'pagado') {
       // Si ya estaba pagado (o más adelante), no se regresa el estado
       if (o.status === 'pendiente_pago' || o.status === 'rechazado' || o.status === 'cancelado') {
