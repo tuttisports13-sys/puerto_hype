@@ -1,5 +1,24 @@
 [
   {
+    "id": "stock-prueba-pago",
+    "name": "PRUEBA DE PAGO (no es producto real)",
+    "category": "sneakers",
+    "price": 5,
+    "badge": "PRUEBA",
+    "badgeType": "badge-hot",
+    "image": "images/logo.png",
+    "gallery": [
+      "images/logo.png"
+    ],
+    "sizes": [
+      "Unitalla"
+    ],
+    "soldOut": false,
+    "hidden": false,
+    "testOnly": true,
+    "description": "Producto de prueba para revisar el pago en línea. Elige ENTREGA PERSONAL para que no cobre envío."
+  },
+  {
     "id": "stock-1795408105004",
     "name": "Arsenal Local 26/27",
     "category": "sneakers",

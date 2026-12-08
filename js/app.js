@@ -201847,7 +201847,9 @@ async function initApp() {
     }
   }
   // Productos ocultos desde el panel de admin no se muestran en la tienda
-  STOCK_PRODUCTS = (STOCK_PRODUCTS || []).filter(p => !p.hidden);
+  // Productos de prueba (testOnly) solo se ven con el link ?probar=1
+  const verPrueba = (() => { try { return new URLSearchParams(location.search).get('probar') === '1' || /^"?1"?$/.test(localStorage.getItem('ph_probar_pago') || ''); } catch (e) { return false; } })();
+  STOCK_PRODUCTS = (STOCK_PRODUCTS || []).filter(p => !p.hidden && (!p.testOnly || verPrueba));
   applyPromos(STOCK_PRODUCTS);
   await applyLiveStock(STOCK_PRODUCTS);
   setupEventListeners();
