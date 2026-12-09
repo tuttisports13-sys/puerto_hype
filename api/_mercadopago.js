@@ -27,6 +27,19 @@ async function mp(method, path, body) {
   return data;
 }
 
+export function payerOf(order) {
+  const a = order.address || {};
+  const partes = String(a.nombre || '').trim().split(/\s+/);
+  const tel = String(a.telefono || '').replace(/\D/g, '');
+  return {
+    name: partes[0] || '',
+    surname: partes.slice(1).join(' '),
+    ...(a.email ? { email: a.email } : {}),
+    ...(tel.length === 10 ? { phone: { area_code: '52', number: tel } } : {}),
+    ...(a.cp ? { address: { zip_code: a.cp, street_name: String(a.calle || '').slice(0, 100) } } : {}),
+  };
+}
+
 /** Crea la preferencia de pago y regresa el link al que mandamos al cliente. */
 export async function createPreference(order, siteUrl) {
   const items = order.lines.map((l) => ({
@@ -36,6 +49,9 @@ export async function createPreference(order, siteUrl) {
     unit_price: l.unit,
     currency_id: 'MXN',
     ...(l.image && /^https:\/\//.test(l.image) ? { picture_url: l.image } : {}),
+    // Categoría y descripción: Mercado Pago las usa en su antifraude (más datos = más pagos aprobados)
+    category_id: 'fashion',
+    description: lineLabel(l).slice(0, 250),
   }));
   if (order.shipping.total > 0) items.push({
     id: 'envio',
@@ -46,16 +62,25 @@ export async function createPreference(order, siteUrl) {
   });
 
   const back = (estado) => `${siteUrl}/?pedido=${encodeURIComponent(order.folio)}&t=${order.accessToken}&pago=${estado}`;
-  const pref = await mp('POST', '/checkout/preferences', {
+  const body = {
     items,
-    // Sin datos del comprador: Mercado Pago los pide en su página. Mandar un correo real choca con
-    // las cuentas de prueba ("Uy, algo salió mal") y no hace falta para cobrar.
+    // Datos del comprador: Mercado Pago los usa en su antifraude. Sin ellos rechaza muchos pagos
+    // "por seguridad" (cc_rejected_high_risk). En modo prueba no se mandan porque chocan con las
+    // cuentas de prueba ("Uy, algo salió mal").
+    ...(String(accessToken()).startsWith('TEST-') ? {} : { payer: payerOf(order) }),
     external_reference: order.folio,
     notification_url: `${siteUrl}/api/mp-webhook`,
     back_urls: { success: back('ok'), pending: back('pendiente'), failure: back('error') },
     auto_return: 'approved',
     statement_descriptor: 'PUERTOHYPE',
     metadata: { folio: order.folio },
+  };
+  // Si Mercado Pago no acepta algún dato del comprador, se crea igual sin ellos: nunca bloquear el pago
+  const pref = await mp('POST', '/checkout/preferences', body).catch((err) => {
+    if (!body.payer || err.status !== 400) throw err;
+    console.error('preferencia con payer rechazada, sin payer:', err.message);
+    const { payer, ...sinPayer } = body;
+    return mp('POST', '/checkout/preferences', sinPayer);
   });
   const sandbox = String(accessToken()).startsWith('TEST-');
   return { id: pref.id, url: sandbox ? (pref.sandbox_init_point || pref.init_point) : pref.init_point };
