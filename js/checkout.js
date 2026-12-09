@@ -365,11 +365,18 @@
       guia_lista: ['📦', '¡TU GUÍA ESTÁ LISTA!', 'Tu paquete sale en cuanto la paquetería lo recoja.'],
       enviado: ['🚚', '¡TU PEDIDO VA EN CAMINO!', 'Puedes rastrearlo con tu número de guía.'],
       pendiente_pago: ['⏳', 'PAGO PENDIENTE', 'Si pagaste en OXXO o por SPEI, puede tardar en confirmarse. Esta página se actualiza sola.'],
-      rechazado: ['⚠️', 'EL PAGO NO PASÓ', 'Tu banco o Mercado Pago rechazó el pago. Intenta con otra tarjeta u otro método.'],
+      rechazado: ['⚠️', 'EL PAGO NO PASÓ', 'No se te cobró nada. Tu pedido sigue apartado: elige una de estas opciones para terminarlo.'],
       cancelado: ['✖️', 'PEDIDO CANCELADO', 'Si fue un error, escríbenos por WhatsApp.'],
     }[o.status] || ['ℹ️', 'ESTAMOS REVISANDO TU PEDIDO', 'Te escribimos por WhatsApp en un momento.'];
     const track = o.tracking ? `<div class="ck-track"><span>Guía ${esc(o.shipping ? o.shipping.carrier : '')}</span><b>${esc(o.tracking.number)}</b>${o.tracking.url ? `<a href="${esc(o.tracking.url)}" target="_blank" rel="noopener">Rastrear ↗</a>` : ''}</div>` : '';
     const wa = `https://wa.me/${(app() && app().whatsappNumber) || '5212294135613'}?text=${encodeURIComponent(`Hola! Tengo una duda de mi pedido ${o.folio}`)}`;
+    const waPagar = `https://wa.me/${(app() && app().whatsappNumber) || '5212294135613'}?text=${encodeURIComponent(`Hola! Intenté pagar mi pedido ${o.folio} (${money(o.total)}) en la página y no pasó. ¿Me pasas tus datos para pagar por transferencia?`)}`;
+    const opciones = o.status === 'rechazado' ? `
+        <ol class="ck-options">
+          <li><b>Intenta de nuevo y elige OXXO o transferencia SPEI</b> en la página de Mercado Pago (casi nunca se rechazan).</li>
+          <li><b>Usa otra tarjeta</b>, la que usas siempre para comprar en línea (Amazon, Mercado Libre).</li>
+          <li><b>Paga por transferencia directa</b>: escríbenos por WhatsApp y te pasamos los datos.</li>
+        </ol>` : '';
     return `
       <div class="ck-status">
         <div class="ck-status-icon">${box[0]}</div>
@@ -384,8 +391,9 @@
           ${o.shipping ? (o.shipping.personal ? '<div><span>Entrega personal</span><b>GRATIS</b></div>' : `<div><span>Envío ${esc(o.shipping.carrier)}</span><b>${money(o.shipping.total)}</b></div>`) : ''}
           <div class="ck-grand"><span>TOTAL</span><b>${money(o.total)} MXN</b></div>
         </div>
-        ${o.status === 'rechazado' ? '<button type="button" class="ck-btn" id="ck-retry">INTENTAR DE NUEVO</button>' : ''}
-        <a class="ck-btn ck-btn-wa" href="${wa}" target="_blank" rel="noopener">DUDAS POR WHATSAPP</a>
+        ${opciones}
+        ${o.status === 'rechazado' ? `<button type="button" class="ck-btn" id="ck-retry">INTENTAR DE NUEVO (OXXO, SPEI U OTRA TARJETA)</button>
+        <a class="ck-btn ck-btn-wa" href="${waPagar}" target="_blank" rel="noopener">PAGAR POR TRANSFERENCIA (WHATSAPP)</a>` : `<a class="ck-btn ck-btn-wa" href="${wa}" target="_blank" rel="noopener">DUDAS POR WHATSAPP</a>`}
       </div>`;
   }
 

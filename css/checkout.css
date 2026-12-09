@@ -100,3 +100,7 @@
 }
 .envio-tag svg { width: 14px; height: 14px; flex: none; }
 .envio-tag b { font-weight: 800; }
+
+.ck-options { text-align: left; margin: 12px 0 16px; padding-left: 20px; font-size: 14px; line-height: 1.45; }
+.ck-options li { margin-bottom: 6px; }
+.ck-reason { font-size: 14px; opacity: .85; }
