@@ -207,7 +207,7 @@
     "soldOut": false,
     "hidden": false,
     "promo": {
-      "price": 500,
+      "price": 550,
       "until": "2027-01-07"
     }
   },
@@ -279,7 +279,7 @@
     "soldOut": false,
     "hidden": false,
     "promo": {
-      "price": 500,
+      "price": 550,
       "until": "2027-01-07"
     }
   },
@@ -447,7 +447,7 @@
     "soldOut": false,
     "hidden": false,
     "promo": {
-      "price": 500,
+      "price": 550,
       "until": "2027-01-07"
     }
   },
@@ -474,7 +474,7 @@
     "soldOut": false,
     "hidden": false,
     "promo": {
-      "price": 500,
+      "price": 600,
       "until": "2027-01-07"
     }
   },
@@ -746,7 +746,7 @@
     "soldOut": false,
     "hidden": false,
     "promo": {
-      "price": 500,
+      "price": 550,
       "until": "2027-01-07"
     }
   },
@@ -860,7 +860,7 @@
       "XL"
     ],
     "promo": {
-      "price": 500,
+      "price": 550,
       "until": "2027-01-07"
     },
     "soldOut": false
@@ -1487,7 +1487,7 @@
       "XL"
     ],
     "promo": {
-      "price": 500,
+      "price": 550,
       "until": "2027-01-07"
     },
     "soldOut": false
