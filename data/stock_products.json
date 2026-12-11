@@ -19,6 +19,33 @@
     "description": "Producto de prueba para revisar el pago en línea. Elige ENTREGA PERSONAL para que no cobre envío."
   },
   {
+    "id": "stock-1796967400000",
+    "name": "Real Madrid Dragón",
+    "category": "sneakers",
+    "price": 650,
+    "retailPrice": 975,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M"
+    ],
+    "description": "",
+    "soldOut": false,
+    "hidden": false,
+    "promo": {
+      "price": 450,
+      "until": "2027-01-07"
+    }
+  },
+  {
     "id": "stock-1795408105004",
     "name": "Arsenal Local 26/27",
     "category": "sneakers",
