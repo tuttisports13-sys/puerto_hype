@@ -202589,7 +202589,18 @@ function updateCartUI() {
   }
 }
 
-// Generar pedido por WhatsApp
+// Chat de Instagram: ig.me no deja mandar texto escrito, así que copiamos el pedido para que lo peguen
+const INSTAGRAM_DM = 'https://ig.me/m/puerto_hype';
+function abrirChatInstagram(message) {
+  if (message) {
+    try { navigator.clipboard && navigator.clipboard.writeText(message); } catch (e) {}
+    showToast('📋 Copiamos tu pedido. Pégalo en el chat de Instagram y envíalo.');
+  }
+  window.open(INSTAGRAM_DM, '_blank');
+}
+window.abrirChatInstagram = abrirChatInstagram;
+
+// Generar pedido (se manda por Instagram)
 function sendOrderViaWhatsApp() {
   const summary = calculateWholesaleSummary();
   if (AppState.cart.length === 0) return;
@@ -202654,8 +202665,7 @@ function sendOrderViaWhatsApp() {
   
   message += `¿Tienen disponibilidad en estas tallas para pago y envío hoy mismo? Gracias!`;
 
-  const url = `https://wa.me/${AppState.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  window.open(url, '_blank');
+  abrirChatInstagram(message);
 
   // Notificar al usuario y limpiar carrito
   if (currentUser) {
@@ -203335,7 +203345,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     } catch (error) {
       removeTyping(typingId);
-      appendMessage('bot', 'Ups, hermano. Tuve una pequeña desconexión con mi servidor cerebral. ¿Me puedes volver a enviar tu pregunta? Si el problema persiste, mándanos WhatsApp directo: [📲 Escribir a WhatsApp](https://wa.me/5212294135613)');
+      appendMessage('bot', 'Ups, hermano. Tuve una pequeña desconexión con mi servidor cerebral. ¿Me puedes volver a enviar tu pregunta? Si el problema persiste, mándanos mensaje directo: [📲 Escribir por Instagram](https://ig.me/m/puerto_hype)');
       console.error(error);
     }
   };

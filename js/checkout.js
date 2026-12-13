@@ -91,7 +91,7 @@
     if (typeof toggleCart === 'function') toggleCart(false);
     if (!cart().length) return;
     if (hasQuoteItems()) {
-      open(`<p class="ck-note">Tu carrito tiene productos <b>por cotizar</b>. Esos se piden por WhatsApp; quítalos para pagar en línea.</p>
+      open(`<p class="ck-note">Tu carrito tiene productos <b>por cotizar</b>. Esos se piden por Instagram; quítalos para pagar en línea.</p>
         <button type="button" class="ck-btn" data-ck-close>ENTENDIDO</button>`);
       return;
     }
@@ -124,7 +124,7 @@
           <legend id="ck-datos-title">TUS DATOS</legend>
           ${field('nombre', 'Nombre completo', 'autocomplete="name" required maxlength="60"', d.nombre)}
           <div class="ck-row">
-            ${field('telefono', 'WhatsApp (10 números)', 'type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14"', d.telefono)}
+            ${field('telefono', 'Teléfono (10 números)', 'type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14"', d.telefono)}
             ${field('email', 'Correo', 'type="email" autocomplete="email" maxlength="80"', d.email)}
           </div>
         </fieldset>
@@ -149,11 +149,11 @@
           ${field('referencias', 'Referencias (opcional)', 'maxlength="120" placeholder="Entre calles, color de la casa…"', d.referencias)}
         </fieldset>
 
-        <div id="ck-personal" class="ck-note" hidden>Te escribimos por <b>WhatsApp</b> para quedar en el punto y la hora de entrega en <b>Veracruz o Boca del Río</b>. Puedes pagar ahora con tarjeta o al recibir.</div>
+        <div id="ck-personal" class="ck-note" hidden>Te escribimos por <b>mensaje</b> para quedar en el punto y la hora de entrega en <b>Veracruz o Boca del Río</b>. Puedes pagar ahora con tarjeta o al recibir.</div>
         <div id="ck-alert" class="ck-alert" hidden></div>
         <div id="ck-shipping"></div>
         <button type="submit" id="ck-submit" class="ck-btn">VER OPCIONES DE ENVÍO</button>
-        <button type="button" id="ck-wa-personal" class="ck-btn ck-btn-wa" hidden>PREFIERO PAGAR AL RECIBIR (WHATSAPP)</button>
+        <button type="button" id="ck-wa-personal" class="ck-btn ck-btn-wa" hidden>PREFIERO PAGAR AL RECIBIR (INSTAGRAM)</button>
         <p class="ck-fine">Pagas en la página segura de Mercado Pago: tarjeta de crédito o débito, OXXO o SPEI. Nosotros nunca vemos los datos de tu tarjeta.</p>
       </form>`);
 
@@ -196,9 +196,8 @@
       const extra = typeof customizationLines === 'function' ? customizationLines(i).map((l) => `\n   ✍️ ${l}`).join('') : '';
       return `${n + 1}. ${i.name} · Talla ${i.size || 'Unitalla'} · x${i.quantity} → $${(i.finalPrice || i.price) * i.quantity}${extra}`;
     }).join('\n');
-    const msg = `🤝 *ENTREGA PERSONAL - PUERTO HYPE*\n\nHola! Soy ${v.nombre.trim()} y quiero estos productos con entrega personal en Veracruz / Boca del Río, pagando al recibir:\n\n${lineas}\n\n💰 *Total: $${state.subtotal.toLocaleString('es-MX')} MXN* (sin envío)\n📱 Mi WhatsApp: ${v.telefono}\n\n¿Dónde y a qué hora nos vemos?`;
-    const num = (app() && app().whatsappNumber) || '5212294135613';
-    window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank');
+    const msg = `🤝 *ENTREGA PERSONAL - PUERTO HYPE*\n\nHola! Soy ${v.nombre.trim()} y quiero estos productos con entrega personal en Veracruz / Boca del Río, pagando al recibir:\n\n${lineas}\n\n💰 *Total: $${state.subtotal.toLocaleString('es-MX')} MXN* (sin envío)\n📱 Mi teléfono: ${v.telefono}\n\n¿Dónde y a qué hora nos vemos?`;
+    if (window.abrirChatInstagram) window.abrirChatInstagram(msg); else window.open('https://ig.me/m/puerto_hype', '_blank');
   }
 
   const read = () => Object.fromEntries(new FormData($('#ck-form')).entries());
@@ -248,7 +247,7 @@
 
   function validate(v, modo = 'envio') {
     if (v.nombre.trim().length < 3) return 'Escribe tu nombre completo';
-    if (!/^\d{10}$/.test(v.telefono.replace(/\D/g, '').replace(/^52(?=\d{10}$)/, ''))) return 'Escribe tu WhatsApp a 10 números';
+    if (!/^\d{10}$/.test(v.telefono.replace(/\D/g, '').replace(/^52(?=\d{10}$)/, ''))) return 'Escribe tu teléfono a 10 números';
     if (modo === 'personal') return v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()) ? 'Escribe un correo válido (o déjalo vacío)' : '';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) return 'Escribe un correo válido';
     if (!/^\d{5}$/.test(v.cp)) return 'Escribe tu código postal (5 números)';
@@ -361,21 +360,21 @@
   function statusView(o) {
     const lines = o.lines.map((l) => `<li><span>${l.quantity}× ${esc(l.name)} · ${esc(l.size)}</span><b>${money(l.total)}</b></li>`).join('');
     const box = {
-      pagado: ['✅', '¡PAGO RECIBIDO!', o.shipping && o.shipping.personal ? 'En un momento te escribimos por WhatsApp para quedar en el punto y la hora de entrega en Veracruz o Boca del Río.' : o.allInStock ? 'Ya estamos preparando tu paquete. Aquí te aparece tu número de guía en cuanto esté lista.' : 'Ya quedó tu pedido. Los jerseys sobre pedido tardan unos días; te mandamos la guía en cuanto salgan.'],
+      pagado: ['✅', '¡PAGO RECIBIDO!', o.shipping && o.shipping.personal ? 'En un momento te escribimos para quedar en el punto y la hora de entrega en Veracruz o Boca del Río.' : o.allInStock ? 'Ya estamos preparando tu paquete. Aquí te aparece tu número de guía en cuanto esté lista.' : 'Ya quedó tu pedido. Los jerseys sobre pedido tardan unos días; te mandamos la guía en cuanto salgan.'],
       guia_lista: ['📦', '¡TU GUÍA ESTÁ LISTA!', 'Tu paquete sale en cuanto la paquetería lo recoja.'],
       enviado: ['🚚', '¡TU PEDIDO VA EN CAMINO!', 'Puedes rastrearlo con tu número de guía.'],
       pendiente_pago: ['⏳', 'PAGO PENDIENTE', 'Si pagaste en OXXO o por SPEI, puede tardar en confirmarse. Esta página se actualiza sola.'],
       rechazado: ['⚠️', 'EL PAGO NO PASÓ', 'No se te cobró nada. Tu pedido sigue apartado: elige una de estas opciones para terminarlo.'],
-      cancelado: ['✖️', 'PEDIDO CANCELADO', 'Si fue un error, escríbenos por WhatsApp.'],
-    }[o.status] || ['ℹ️', 'ESTAMOS REVISANDO TU PEDIDO', 'Te escribimos por WhatsApp en un momento.'];
+      cancelado: ['✖️', 'PEDIDO CANCELADO', 'Si fue un error, escríbenos por Instagram (@puerto_hype).'],
+    }[o.status] || ['ℹ️', 'ESTAMOS REVISANDO TU PEDIDO', 'Te escribimos en un momento.'];
     const track = o.tracking ? `<div class="ck-track"><span>Guía ${esc(o.shipping ? o.shipping.carrier : '')}</span><b>${esc(o.tracking.number)}</b>${o.tracking.url ? `<a href="${esc(o.tracking.url)}" target="_blank" rel="noopener">Rastrear ↗</a>` : ''}</div>` : '';
-    const wa = `https://wa.me/${(app() && app().whatsappNumber) || '5212294135613'}?text=${encodeURIComponent(`Hola! Tengo una duda de mi pedido ${o.folio}`)}`;
-    const waPagar = `https://wa.me/${(app() && app().whatsappNumber) || '5212294135613'}?text=${encodeURIComponent(`Hola! Intenté pagar mi pedido ${o.folio} (${money(o.total)}) en la página y no pasó. ¿Me pasas tus datos para pagar por transferencia?`)}`;
+    const wa = 'https://ig.me/m/puerto_hype';
+    const waPagar = 'https://ig.me/m/puerto_hype';
     const opciones = o.status === 'rechazado' ? `
         <ol class="ck-options">
           <li><b>Intenta de nuevo y elige OXXO o transferencia SPEI</b> en la página de Mercado Pago (casi nunca se rechazan).</li>
           <li><b>Usa otra tarjeta</b>, la que usas siempre para comprar en línea (Amazon, Mercado Libre).</li>
-          <li><b>Paga por transferencia directa</b>: escríbenos por WhatsApp y te pasamos los datos.</li>
+          <li><b>Paga por transferencia directa</b>: escríbenos por Instagram y te pasamos los datos.</li>
         </ol>` : '';
     return `
       <div class="ck-status">
@@ -393,7 +392,7 @@
         </div>
         ${opciones}
         ${o.status === 'rechazado' ? `<button type="button" class="ck-btn" id="ck-retry">INTENTAR DE NUEVO (OXXO, SPEI U OTRA TARJETA)</button>
-        <a class="ck-btn ck-btn-wa" href="${waPagar}" target="_blank" rel="noopener">PAGAR POR TRANSFERENCIA (WHATSAPP)</a>` : `<a class="ck-btn ck-btn-wa" href="${wa}" target="_blank" rel="noopener">DUDAS POR WHATSAPP</a>`}
+        <a class="ck-btn ck-btn-wa" href="${waPagar}" target="_blank" rel="noopener">PAGAR POR TRANSFERENCIA (INSTAGRAM)</a>` : `<a class="ck-btn ck-btn-wa" href="${wa}" target="_blank" rel="noopener">DUDAS POR INSTAGRAM</a>`}
       </div>`;
   }
 
@@ -446,7 +445,7 @@
     const empty = cart().length === 0;
     btn.disabled = empty;
     btn.style.opacity = empty ? '0.5' : '1';
-    btn.title = hasQuoteItems() ? 'Los productos por cotizar se piden por WhatsApp' : '';
+    btn.title = hasQuoteItems() ? 'Los productos por cotizar se piden por Instagram' : '';
   }
 
   function init() {

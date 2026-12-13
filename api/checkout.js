@@ -51,7 +51,7 @@ function siteUrl(req) {
 }
 
 const checkoutOn = (body) => process.env.CHECKOUT_ACTIVO === '1' || body.prueba === true;
-const closed = () => bad('El pago en línea todavía no está disponible. Haz tu pedido por WhatsApp.');
+const closed = () => bad('El pago en línea todavía no está disponible. Haz tu pedido por Instagram.');
 
 // Envío fijo: el cliente paga $99 (ENVIO_FIJO) y la tienda usa la paquetería más barata.
 // Si lo más barato pasa de $200 (ENVIO_TOPE, zona extendida), la tienda pone $100 (ENVIO_CUBRIMOS)
@@ -90,7 +90,7 @@ async function handleQuote(body) {
   const area = cleanArea(body.address);
   const cart = await priceCart(body.items);
   const q = await quote(area, cart.units || cart.pieces);
-  if (!q.rates.length) throw bad('No encontramos paqueterías para ese código postal. Revisa tus datos o pídelo por WhatsApp.');
+  if (!q.rates.length) throw bad('No encontramos paqueterías para ese código postal. Revisa tus datos o pídelo por Instagram.');
   const rates = preciosCliente(q.rates, cart.units || cart.pieces, cart.mayoreo);
   const token = sign({ qid: q.quotationId, rates, area: areaHash(area), pieces: cart.pieces, exp: Date.now() + QUOTE_TTL_MS });
   return {
@@ -232,7 +232,7 @@ export default async function handler(req, res) {
   } catch (err) {
     const status = err.status && err.status < 500 && err.status !== 401 ? err.status : 500;
     if (status === 500) console.error('checkout', body.action, err);
-    const msg = status === 500 ? 'Tuvimos un problema para procesar tu pedido. Intenta de nuevo o escríbenos por WhatsApp.' : err.message;
+    const msg = status === 500 ? 'Tuvimos un problema para procesar tu pedido. Intenta de nuevo o escríbenos por Instagram.' : err.message;
     return res.status(status).json({ success: false, error: msg });
   }
 }
