@@ -217734,7 +217734,7 @@ const AppState = {
   cart: JSON.parse(localStorage.getItem('puerto_hype_cart') || '[]').map(item => ({ ...item, cartItemId: item.cartItemId || Date.now().toString() + Math.random().toString() })),
   currentFilter: 'none',
   searchQuery: '',
-  whatsappNumber: '5212294135613'
+  whatsappNumber: '522291018739'
 };
 
 // Inicialización cuando el DOM está listo
@@ -218675,7 +218675,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     } catch (error) {
       removeTyping(typingId);
-      appendMessage('bot', 'Ups, hermano. Tuve una pequeña desconexión con mi servidor cerebral. ¿Me puedes volver a enviar tu pregunta? Si el problema persiste, mándanos WhatsApp directo: [📲 Escribir a WhatsApp](https://wa.me/5212294135613)');
+      appendMessage('bot', 'Ups, hermano. Tuve una pequeña desconexión con mi servidor cerebral. ¿Me puedes volver a enviar tu pregunta? Si el problema persiste, mándanos WhatsApp directo: [📲 Escribir a WhatsApp](https://wa.me/522291018739)');
       console.error(error);
     }
   };

@@ -56,7 +56,7 @@ export async function priceCart(lines) {
   const out = [];
   for (const raw of lines) {
     const id = text(raw && raw.id, 80);
-    if (id.startsWith('po-')) throw fail('Los productos "por cotizar" se piden por Instagram');
+    if (id.startsWith('po-')) throw fail('Los productos "por cotizar" se piden por WhatsApp');
     const fromStock = stock.get(id);
     const product = fromStock || sports.get(id);
     if (!product) throw fail('Uno de tus productos ya no existe. Quítalo del carrito e intenta de nuevo.');
@@ -93,7 +93,7 @@ export async function priceCart(lines) {
     }
 
     unit = Math.round(Number(unit) || 0) + extra;
-    if (unit <= 0) throw fail(`"${product.name}" no tiene precio; pídelo por Instagram`);
+    if (unit <= 0) throw fail(`"${product.name}" no tiene precio; pídelo por WhatsApp`);
 
     // Paquetes de mayoreo: "Paquete 10 Jerseys" pesa como 10 piezas
     const porPaquete = id.startsWith('lote-') ? (Number((product.name.match(/(\d+)\s*(jerseys?|playeras?|gorras?|pzas?|piezas?)/i) || [])[1]) || 1) : 1;
@@ -136,7 +136,7 @@ export async function priceCart(lines) {
   }
 
   const pieces = out.reduce((s, l) => s + l.quantity, 0);
-  if (pieces > 100) throw fail('Para más de 100 piezas escríbenos por Instagram');
+  if (pieces > 100) throw fail('Para más de 100 piezas escríbenos por WhatsApp');
   const subtotal = out.reduce((s, l) => s + l.total, 0);
   const units = out.reduce((s, l) => s + (l.units || l.quantity), 0);
   return { lines: out, pieces, units, subtotal, allInStock: out.every((l) => l.inStock), mayoreo: out.some((l) => l.mayoreo) };

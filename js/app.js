@@ -201777,7 +201777,7 @@ const AppState = {
   cart: JSON.parse(localStorage.getItem('puerto_hype_cart') || '[]').map(item => ({ ...item, cartItemId: item.cartItemId || Date.now().toString() + Math.random().toString() })),
   currentFilter: 'all',
   searchQuery: '',
-  whatsappNumber: '5212294135613'
+  whatsappNumber: '522291018739'
 };
 
 // Inicialización cuando el DOM está listo
@@ -202589,18 +202589,7 @@ function updateCartUI() {
   }
 }
 
-// Chat de Instagram: ig.me no deja mandar texto escrito, así que copiamos el pedido para que lo peguen
-const INSTAGRAM_DM = 'https://ig.me/m/puerto_hype';
-function abrirChatInstagram(message) {
-  if (message) {
-    try { navigator.clipboard && navigator.clipboard.writeText(message); } catch (e) {}
-    showToast('📋 Copiamos tu pedido. Pégalo en el chat de Instagram y envíalo.');
-  }
-  window.open(INSTAGRAM_DM, '_blank');
-}
-window.abrirChatInstagram = abrirChatInstagram;
-
-// Generar pedido (se manda por Instagram)
+// Generar pedido por WhatsApp
 function sendOrderViaWhatsApp() {
   const summary = calculateWholesaleSummary();
   if (AppState.cart.length === 0) return;
@@ -202665,7 +202654,8 @@ function sendOrderViaWhatsApp() {
   
   message += `¿Tienen disponibilidad en estas tallas para pago y envío hoy mismo? Gracias!`;
 
-  abrirChatInstagram(message);
+  const url = `https://wa.me/${AppState.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
 
   // Notificar al usuario y limpiar carrito
   if (currentUser) {
@@ -203345,7 +203335,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     } catch (error) {
       removeTyping(typingId);
-      appendMessage('bot', 'Ups, hermano. Tuve una pequeña desconexión con mi servidor cerebral. ¿Me puedes volver a enviar tu pregunta? Si el problema persiste, mándanos mensaje directo: [📲 Escribir por Instagram](https://ig.me/m/puerto_hype)');
+      appendMessage('bot', 'Ups, hermano. Tuve una pequeña desconexión con mi servidor cerebral. ¿Me puedes volver a enviar tu pregunta? Si el problema persiste, mándanos WhatsApp directo: [📲 Escribir a WhatsApp](https://wa.me/522291018739)');
       console.error(error);
     }
   };

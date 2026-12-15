@@ -3409,7 +3409,7 @@ const AppState = {
   cart: JSON.parse(localStorage.getItem('puerto_hype_cart') || '[]'),
   currentFilter: 'all',
   searchQuery: '',
-  whatsappNumber: '5212294135613'
+  whatsappNumber: '522291018739'
 };
 
 // Inicialización cuando el DOM está listo

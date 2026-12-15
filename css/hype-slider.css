@@ -85,9 +85,9 @@
   max-width: 520px;
 }
 .btn.btn-wa-foto {
-  background: linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);
+  background: var(--whatsapp-green, #25d366);
   color: #fff;
-  box-shadow: 0 4px 14px rgba(220, 39, 67, .35);
+  box-shadow: 0 4px 14px rgba(37, 211, 102, .35);
 }
 .btn.btn-wa-foto:hover { transform: translateY(-2px); filter: brightness(1.05); }
 .btn.btn-wa-foto svg { width: 18px; height: 18px; fill: #fff; flex: none; }
