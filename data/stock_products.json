@@ -19,6 +19,29 @@
     "description": "Producto de prueba para revisar el pago en línea. Elige ENTREGA PERSONAL para que no cobre envío."
   },
   {
+    "id": "stock-1797393193000",
+    "name": "Jersey Olise Bayern Múnich Visita Manga Larga + Parche de Champions",
+    "category": "sneakers",
+    "price": 800,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797393193000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797393193000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797393193000_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797393193000_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797393193000_3.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797393193000_4.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797393193000_5.jpg"
+    ],
+    "sizes": [
+      "M"
+    ],
+    "description": "",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
     "id": "stock-1797392677000",
     "name": "Jersey Mora 10 México Alternativa",
     "category": "sneakers",
