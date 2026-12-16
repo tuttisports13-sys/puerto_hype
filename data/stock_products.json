@@ -238,6 +238,28 @@
     "hidden": false
   },
   {
+    "id": "stock-1797399396000",
+    "name": "Jersey Ronaldo 7 Real Madrid Dragón",
+    "category": "sneakers",
+    "price": 620,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797399396000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797399396000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1796967400000_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
     "id": "stock-1797397138003",
     "name": "Jersey Lamine Yamal 10 Barcelona Local 26/27",
     "category": "sneakers",
