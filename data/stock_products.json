@@ -19,6 +19,372 @@
     "description": "Producto de prueba para revisar el pago en línea. Elige ENTREGA PERSONAL para que no cobre envío."
   },
   {
+    "id": "stock-1797396834000",
+    "name": "Jersey Mbappé 10 Real Madrid Local 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797396834001",
+    "name": "Jersey Vini Jr. 7 Real Madrid Local 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834001_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834001_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797396834002",
+    "name": "Jersey Bellingham 5 Real Madrid Local 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834002_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834002_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935991291_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797396834003",
+    "name": "Jersey Mbappé 10 Real Madrid Visita 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834003_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834003_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_3.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_4.jpg"
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797396834004",
+    "name": "Jersey Vini Jr. 7 Real Madrid Visita 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834004_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834004_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_3.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_4.jpg"
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797396834005",
+    "name": "Jersey Bellingham 5 Real Madrid Visita 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834005_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797396834005_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_3.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_4.jpg"
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138000",
+    "name": "Jersey Mbappé 10 Real Madrid Alternativa 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138001",
+    "name": "Jersey Vini Jr. 7 Real Madrid Alternativa 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138001_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138001_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138002",
+    "name": "Jersey Bellingham 5 Real Madrid Alternativa 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138002_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138002_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120196_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138003",
+    "name": "Jersey Lamine Yamal 10 Barcelona Local 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138003_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138003_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_2.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138004",
+    "name": "Jersey Pedri 8 Barcelona Local 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138004_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138004_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_2.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138005",
+    "name": "Jersey Raphinha 11 Barcelona Local 26/27",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138005_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138005_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791935642064_2.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138006",
+    "name": "Jersey Lamine Yamal 10 Barcelona Visita “Kobe Bryant”",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138006_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138006_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138007",
+    "name": "Jersey Pedri 8 Barcelona Visita “Kobe Bryant”",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138007_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138007_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1797397138008",
+    "name": "Jersey Raphinha 11 Barcelona Visita “Kobe Bryant”",
+    "category": "sneakers",
+    "price": 570,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138008_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1797397138008_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
     "id": "stock-1797393193000",
     "name": "Jersey Olise Bayern Múnich Visita Manga Larga + Parche de Champions",
     "category": "sneakers",

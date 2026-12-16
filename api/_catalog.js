@@ -123,7 +123,7 @@ export async function priceCart(lines) {
       for (const l of linked) {
         const k = links[l.id];
         if (!k || !stock[k]) continue;
-        const key = `${l.id}|${l.size}`;
+        const key = `${k}|${l.size}`; // por modelo: varias publicaciones (Mbappé, Vini…) usan la misma playera
         want[key] = (want[key] || 0) + l.quantity;
         const have = Number(stock[k][l.size]) || 0;
         if (want[key] > have) {
