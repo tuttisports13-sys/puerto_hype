@@ -22032,7 +22032,7 @@ const SPORTS_PRODUCTS = [
   ]
 },
 {
-  "id": "nba-50252129",
+  "id": "nba-50252129-2",
   "name": "Camiseta Brooklyn Nets “75Th Anniversary” City Edition Royal Blue",
   "category": "nba",
   "isProductInsideFolder": true,
@@ -23136,7 +23136,7 @@ const SPORTS_PRODUCTS = [
   ]
 },
 {
-  "id": "nba-72192453",
+  "id": "nba-72192453-2",
   "name": "Camiseta Golden State Warriors White Edition",
   "category": "nba",
   "isProductInsideFolder": true,
@@ -24528,7 +24528,7 @@ const SPORTS_PRODUCTS = [
   ]
 },
 {
-  "id": "nba-50323404",
+  "id": "nba-50323404-2",
   "name": "Camiseta Champions Los Angeles Lakers 2020",
   "category": "nba",
   "isProductInsideFolder": true,
@@ -24592,7 +24592,7 @@ const SPORTS_PRODUCTS = [
   ]
 },
 {
-  "id": "nba-17315281",
+  "id": "nba-17315281-2",
   "name": "Camiseta Los Angeles Lakers",
   "category": "nba",
   "isProductInsideFolder": true,
@@ -24960,7 +24960,7 @@ const SPORTS_PRODUCTS = [
   ]
 },
 {
-  "id": "nba-50323404",
+  "id": "nba-50323404-3",
   "name": "Camiseta Champions Los Angeles Lakers 2020",
   "category": "nba",
   "isProductInsideFolder": true,
@@ -24976,7 +24976,7 @@ const SPORTS_PRODUCTS = [
   ]
 },
 {
-  "id": "nba-50323404",
+  "id": "nba-50323404-4",
   "name": "Camiseta Champions Los Angeles Lakers 2020",
   "category": "nba",
   "isProductInsideFolder": true,
