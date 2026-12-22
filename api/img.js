@@ -3,9 +3,12 @@
 // navegador del cliente no puede pedirla directo. Uso: /api/img?p=<tienda>/<id>/<archivo>
 // Solo acepta rutas de photo.yupoo.com con esa forma (no es un proxy abierto).
 
+import { sendPreview } from './_preview.js';
+
 const PATH_RE = /^[A-Za-z0-9_-]+\/[A-Za-z0-9]+\/[A-Za-z0-9_-]+\.(jpe?g|png|webp|gif)$/;
 
 export default async function handler(req, res) {
+  if (req.query.og) return sendPreview(String(req.query.og), req, res);
   const p = String(req.query.p || '');
   if (!PATH_RE.test(p)) return res.status(400).send('Ruta inválida');
 
