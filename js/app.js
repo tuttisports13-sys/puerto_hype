@@ -62534,7 +62534,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-196811112",
+    "id": "balon-196811112-2",
     "name": "Balón UEFA Champions League 2023/2024",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62577,7 +62577,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-196811112",
+    "id": "balon-196811112-3",
     "name": "Balón Copa del Mundo Qatar 2022 \"Al Rihla\"",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62625,7 +62625,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-197603153",
+    "id": "balon-197603153-2",
     "name": "Balón MLS Pro 2023 (MLS LEAGUE, LEAGUES CUP)",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62644,7 +62644,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-196811104",
+    "id": "balon-196811104-2",
     "name": "Balón Premier League 2023/2024 Invierno",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62666,7 +62666,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-196811112",
+    "id": "balon-196811112-4",
     "name": "Balón UEFA Champions League Final San Petersburgo 2022",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62687,7 +62687,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-196811108",
+    "id": "balon-196811108-2",
     "name": "Balón UEFA Champions League 2021/2022",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62707,7 +62707,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-197603153",
+    "id": "balon-197603153-3",
     "name": "Balón UEFA Champions League 2024/2025",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62726,7 +62726,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-196811112",
+    "id": "balon-196811112-5",
     "name": "Balón UEFA Champions League 2019/2020",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62745,7 +62745,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-196811112",
+    "id": "balon-196811112-6",
     "name": "Balón Copa del Mundo Femenil Australia-Nueva Zelanda 2023 \"Oceaunz\"",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62784,7 +62784,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-197603121",
+    "id": "balon-197603121-2",
     "name": "Balón Premier League 2021/2022 Invierno",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62806,7 +62806,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-197603153",
+    "id": "balon-197603153-4",
     "name": "Balón Premier League 2022/2023",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62826,7 +62826,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-353133340",
+    "id": "balon-353133340-2",
     "name": "Balón Eurocopa Femenil Inglaterra 2022",
     "category": "balones",
     "isProductInsideFolder": true,
@@ -62846,7 +62846,7 @@ const SPORTS_PRODUCTS = [
     "customizable": false
   },
   {
-    "id": "balon-353133340",
+    "id": "balon-353133340-3",
     "name": "Balón Puma LaLiga 2023/2024",
     "category": "balones",
     "isProductInsideFolder": true,
