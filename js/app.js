@@ -210497,16 +210497,6 @@ if (AppState.currentMode === 'preorder') currentProducts = PREORDER_PRODUCTS;
 if (AppState.currentMode === 'preorder-sports') currentProducts = SPORTS_PRODUCTS;
 
 
-  // Grupos del catálogo en stock: los productos del admin vienen todos como "sneakers",
-  // así que se separan por nombre/talla para que Jerseys, Calzado y Outlet muestren lo correcto.
-  const stockGroup = (prod) => {
-    if (prod.category === 'mayoreo' || String(prod.id).startsWith('lote-')) return 'mayoreo';
-    if (/local|visita|alternativ|centenario|entrenamiento|manga larga|retro|drag[oó]n|aniversario|jersey|messi|ronaldo|yamal|portugal 20|\b\d{2}\/\d{2}\b/i.test(prod.name)) return 'jerseys';
-    const shoeSize = (prod.sizes || []).some(sz => { const n = parseFloat(sz); return (/^\d{2}(\.5)?\s*(cm)?$/i.test(String(sz).trim()) && n >= 21 && n <= 32) || /^\d{1,2}(\.5)?\s*(mx|us)$/i.test(String(sz).trim()); });
-    if (shoeSize) return 'calzado';
-    return 'outlet';
-  };
-
   const filtered = currentProducts.filter(prod => {
     const isSearching = AppState.searchQuery.trim().length > 0;
     // Si NO está buscando y estamos en deportes, ocultar productos individuales en la vista principal 'all'
@@ -211213,6 +211203,25 @@ function showToast(text) {
 }
 
 // Quick View Modal Logic
+// Grupos del catálogo en stock: los productos del admin vienen todos como "sneakers",
+// así que se separan por nombre/talla para que Jerseys, Calzado y Outlet muestren lo correcto.
+function stockGroup(prod) {
+  if (prod.category === 'mayoreo' || String(prod.id).startsWith('lote-')) return 'mayoreo';
+  if (/local|visita|alternativ|centenario|entrenamiento|manga larga|retro|drag[oó]n|aniversario|jersey|messi|ronaldo|yamal|portugal 20|\b\d{2}\/\d{2}\b/i.test(prod.name)) return 'jerseys';
+  const shoeSize = (prod.sizes || []).some(sz => { const n = parseFloat(sz); return (/^\d{2}(\.5)?\s*(cm)?$/i.test(String(sz).trim()) && n >= 21 && n <= 32) || /^\d{1,2}(\.5)?\s*(mx|us)$/i.test(String(sz).trim()); });
+  if (shoeSize) return 'calzado';
+  return 'outlet';
+}
+
+// Guía de tallas al final de las fotos de los jerseys en stock (los de sobre pedido ya la traen).
+// Los oversize no la llevan: sus medidas son otras.
+const GUIA_TALLAS = 'images/stock/guia_tallas.png';
+function galleryWithSizeGuide(product) {
+  const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
+  const needsGuide = STOCK_PRODUCTS.includes(product) && stockGroup(product) === 'jerseys' && !/oversize/i.test(product.name);
+  return needsGuide && !gallery.includes(GUIA_TALLAS) ? [...gallery, GUIA_TALLAS] : gallery;
+}
+
 let currentGallery = [];
 let currentGalleryIndex = 0;
 
@@ -211397,7 +211406,7 @@ if (versionContainer) {
   price.textContent = product.section === 'preorder' ? 'Por cotizar' : `$${product.price} MXN`;
   if (product.onSale) price.innerHTML = `$${product.price} MXN <span style="text-decoration:line-through;opacity:.55;font-size:.7em;margin-left:6px">$${product.regularPrice}</span>`;
   
-  currentGallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
+  currentGallery = galleryWithSizeGuide(product);
   currentGalleryIndex = 0;
   
   img.src = currentGallery[0];
