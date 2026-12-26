@@ -256,7 +256,8 @@
     ],
     "sizes": [
       "S",
-      "M"
+      "M",
+      "XL"
     ],
     "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
     "soldOut": false,
@@ -597,7 +598,8 @@
     ],
     "sizes": [
       "S",
-      "M"
+      "M",
+      "XL"
     ],
     "description": "",
     "soldOut": false,
