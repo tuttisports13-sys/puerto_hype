@@ -110,6 +110,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_4.jpg"
     ],
     "sizes": [
+      "S",
       "M",
       "L",
       "XL"
@@ -135,6 +136,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_4.jpg"
     ],
     "sizes": [
+      "S",
       "M",
       "L",
       "XL"
@@ -160,6 +162,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926547602_4.jpg"
     ],
     "sizes": [
+      "S",
       "M",
       "L",
       "XL"
@@ -623,7 +626,8 @@
     ],
     "sizes": [
       "M",
-      "L"
+      "L",
+      "XL"
     ],
     "soldOut": false,
     "hidden": false,
@@ -650,7 +654,6 @@
     "sizes": [
       "S",
       "M",
-      "L",
       "XL"
     ],
     "soldOut": false,
@@ -732,8 +735,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795403120193_3.jpg"
     ],
     "sizes": [
-      "L",
-      "XL"
+      "L"
     ],
     "soldOut": false,
     "hidden": false,
@@ -786,7 +788,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1795140336752_oltnp.jpg"
     ],
     "sizes": [
-      "M",
+      "S",
       "L",
       "XL"
     ],
@@ -885,6 +887,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1794288409069_nxin6.jpg"
     ],
     "sizes": [
+      "S",
       "L"
     ],
     "soldOut": false,
@@ -955,7 +958,9 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1794083080030_5.jpg"
     ],
     "sizes": [
-      "M"
+      "M",
+      "L",
+      "XL"
     ],
     "soldOut": false,
     "hidden": false,
@@ -1055,7 +1060,9 @@
     ],
     "sizes": [
       "S",
-      "M"
+      "M",
+      "L",
+      "XL"
     ],
     "soldOut": false,
     "hidden": false,
@@ -1191,6 +1198,8 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791936607146_3.jpg"
     ],
     "sizes": [
+      "S",
+      "M",
       "L"
     ],
     "promo": {
@@ -1217,7 +1226,8 @@
     "sizes": [
       "S",
       "M",
-      "L"
+      "L",
+      "XL"
     ],
     "description": "",
     "soldOut": false,
@@ -1323,7 +1333,6 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791936151124_3.jpg"
     ],
     "sizes": [
-      "S",
       "M",
       "L",
       "XL"
@@ -1355,7 +1364,8 @@
     "sizes": [
       "S",
       "M",
-      "L"
+      "L",
+      "XL"
     ],
     "description": "",
     "soldOut": false,
@@ -2182,7 +2192,9 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_4.jpg"
     ],
     "sizes": [
-      "S"
+      "S",
+      "L",
+      "XL"
     ],
     "description": "",
     "soldOut": false,
@@ -2210,11 +2222,12 @@
     ],
     "sizes": [
       "S",
+      "M",
       "L",
       "XL"
     ],
     "description": "",
-    "soldOut": true,
+    "soldOut": false,
     "hidden": false,
     "promo": {
       "price": 450,
