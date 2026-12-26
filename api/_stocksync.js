@@ -2,7 +2,7 @@
 // Variables en Vercel: STOCK_SYNC_URL (la URL /exec del script) y STOCK_SYNC_KEY (la llave que da configurar()).
 import { readJson } from './_github.js';
 
-const TALLAS = ['S', 'M', 'L', 'XL'];
+export const TALLAS = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
 const CACHE_MS = 30 * 1000;
 let cache = { at: 0, data: null };
 let linksCache = { at: 0, data: null };
@@ -62,7 +62,7 @@ export async function reportSale(order) {
   return { ok: true, filas: data.filas || 0, duplicado: Boolean(data.duplicado) };
 }
 
-/** Para la tienda: { idDeLaWeb: { S, M, L, XL } } solo de los productos ligados al panel. */
+/** Para la tienda: { idDeLaWeb: { S, M, L, XL, 2XL, 3XL, 4XL } } solo de los productos ligados al panel. */
 export async function stockForWeb() {
   const [links, stock] = await Promise.all([getLinks(), getStock()]);
   if (!stock) return null;

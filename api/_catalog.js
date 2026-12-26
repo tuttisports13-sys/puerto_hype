@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
 import { readJson } from './_github.js';
-import { getLinks, getStock } from './_stocksync.js';
+import { TALLAS, getLinks, getStock } from './_stocksync.js';
 
 const NAME_PRICE = 50;   // nombre y número en la playera
 const PATCH_PRICE = 30;  // por parche, máximo 3
@@ -66,7 +66,7 @@ export async function priceCart(lines) {
     if (!(quantity >= 1 && quantity <= 50)) throw fail('Cantidad no válida');
 
     const row = fromStock ? liveRow(id) : null;
-    const sizes = row ? ['S', 'M', 'L', 'XL'] : (Array.isArray(product.sizes) ? product.sizes : []);
+    const sizes = row ? TALLAS : (Array.isArray(product.sizes) ? product.sizes : []);
     const size = text(raw.size, 40) || 'Unitalla';
     if (sizes.length && !sizes.includes(size)) throw fail(`La talla ${size} de "${product.name}" ya no está disponible`);
 

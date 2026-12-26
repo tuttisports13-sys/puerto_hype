@@ -15,7 +15,7 @@
 const HOJA_MOV = 'Movimientos';
 const HOJA_STOCK = 'StockWeb';
 const PRIMERA_FILA_MOV = 5; // filas 1-4 son título, instrucciones y encabezados
-const TALLAS = ['S', 'M', 'L', 'XL'];
+const TALLAS = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
 
 /** Córrelo UNA vez desde el editor (botón ▶ Ejecutar). Crea la pestaña y te muestra tu llave. */
 function configurar() {
@@ -23,9 +23,10 @@ function configurar() {
   let sh = ss.getSheetByName(HOJA_STOCK);
   if (!sh) {
     sh = ss.insertSheet(HOJA_STOCK);
-    sh.getRange(1, 1, 1, 7).setValues([['Producto', 'S', 'M', 'L', 'XL', 'Actualizado', 'Filas leídas']]);
-    sh.getRange(1, 1, 1, 7).setFontWeight('bold');
-    sh.getRange(1, 9).setValue('No edites esta pestaña: la llena el Panel de Jerseys solo.');
+    // Las tallas grandes van al final para no mover Actualizado (F) ni Filas leídas (G)
+    sh.getRange(1, 1, 1, 10).setValues([['Producto', 'S', 'M', 'L', 'XL', 'Actualizado', 'Filas leídas', '2XL', '3XL', '4XL']]);
+    sh.getRange(1, 1, 1, 10).setFontWeight('bold');
+    sh.getRange(1, 12).setValue('No edites esta pestaña: la llena el Panel de Jerseys solo.');
   }
   const props = PropertiesService.getScriptProperties();
   let key = props.getProperty('KEY');
@@ -68,11 +69,15 @@ function leerStock() {
   const data = sh.getDataRange().getValues();
   const actualizado = data[1] ? data[1][5] : '';
   const filasLeidas = Number(data[1] ? data[1][6] : 0) || 0;
+  // Cada talla se busca por su encabezado; si la columna no existe, cuenta como 0
+  const columna = {};
+  (data[0] || []).forEach((h, i) => { if (TALLAS.includes(norm(h))) columna[norm(h)] = i; });
   const stock = {};
   for (let r = 1; r < data.length; r++) {
     const nombre = norm(data[r][0]);
     if (!nombre) continue;
-    stock[nombre] = { S: Number(data[r][1]) || 0, M: Number(data[r][2]) || 0, L: Number(data[r][3]) || 0, XL: Number(data[r][4]) || 0 };
+    stock[nombre] = {};
+    TALLAS.forEach((t) => { stock[nombre][t] = (t in columna && Number(data[r][columna[t]])) || 0; });
   }
 
   const mov = ss.getSheetByName(HOJA_MOV);

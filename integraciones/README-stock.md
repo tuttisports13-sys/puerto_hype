@@ -28,6 +28,11 @@
 
 > La URL es pública, pero sin la llave no responde nada. No pongas la llave en el código ni en el repo (es público).
 
+## Actualizar el script (cuando cambia `stock-sync.gs`)
+1. **Extensiones → Apps Script**, borra todo, pega el archivo nuevo y guarda. La llave no cambia.
+2. **Implementar → Administrar implementaciones → ✏️ → Versión: Nueva versión → Implementar**.
+   No uses "Nueva implementación": cambiaría la URL y la web dejaría de leer el stock.
+
 ## Cuidados
 - No edites la pestaña **StockWeb** a mano: la llena el panel.
 - No borres filas viejas de **Movimientos**; si necesitas corregir algo, registra una devolución o entrada.

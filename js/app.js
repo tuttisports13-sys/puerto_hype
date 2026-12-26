@@ -210418,7 +210418,7 @@ function applyStockMap(list, stock) {
     const st = stock[p.id];
     if (!st) return;
     if (!('baseBadge' in p)) { p.baseBadge = p.badge; p.baseBadgeType = p.badgeType; }
-    const avail = ['S', 'M', 'L', 'XL'].filter(t => (Number(st[t]) || 0) > 0);
+    const avail = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'].filter(t => (Number(st[t]) || 0) > 0);
     p.sizes = avail;
     p.soldOut = avail.length === 0;
     p.stockBySize = st;
