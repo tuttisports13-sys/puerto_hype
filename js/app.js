@@ -210341,6 +210341,30 @@ PREORDER_PRODUCTS.forEach(p => {
 // ------------------------------------------------
 
 
+// Las fotos subidas desde el admin quedan guardadas con link de GitHub, que limita las descargas por
+// conexion y a veces las deja sin verse. La tienda usa la copia que ya esta en su propio dominio.
+const RAW_REPO = 'https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/';
+function fotoLocal(url) {
+  return typeof url === 'string' && url.startsWith(RAW_REPO + 'images/') ? location.origin + '/' + url.slice(RAW_REPO.length) : url;
+}
+function usarFotosLocales(list) {
+  (list || []).forEach(p => {
+    p.image = fotoLocal(p.image);
+    if (p.hoverImage) p.hoverImage = fotoLocal(p.hoverImage);
+    if (Array.isArray(p.gallery)) p.gallery = p.gallery.map(fotoLocal);
+  });
+}
+// Respaldo: una foto recien subida puede tardar un par de minutos en publicarse aqui; mientras, se pide a GitHub.
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const src = (img.getAttribute('src') || '').replace(location.origin, '');
+  if (!/^\/images\/(stock|reviews)\//.test(src) || img.dataset.respaldo === src) return;
+  img.dataset.respaldo = src;
+  e.stopPropagation();
+  img.src = RAW_REPO + src.slice(1);
+}, true);
+
 async function initApp() {
   // Se lee antes de pintar la tienda, porque el primer render limpia el link
   const carpetaInicial = new URLSearchParams(window.location.search).get('carpeta');
@@ -210364,6 +210388,7 @@ async function initApp() {
   // Productos de prueba (testOnly) solo se ven con el link ?probar=1
   const verPrueba = (() => { try { return new URLSearchParams(location.search).get('probar') === '1' || /^"?1"?$/.test(localStorage.getItem('ph_probar_pago') || ''); } catch (e) { return false; } })();
   STOCK_PRODUCTS = (STOCK_PRODUCTS || []).filter(p => !p.hidden && (!p.testOnly || verPrueba));
+  usarFotosLocales(STOCK_PRODUCTS);
   applyPromos(STOCK_PRODUCTS);
   await applyLiveStock(STOCK_PRODUCTS);
   setupEventListeners();
@@ -211039,7 +211064,7 @@ function updateCartUI() {
     } else {
       itemsContainer.innerHTML = AppState.cart.map(item => `
         <div class="cart-item">
-          <img src="${item.image}" alt="${item.name}" class="cart-item-thumb">
+          <img src="${fotoLocal(item.image)}" alt="${item.name}" class="cart-item-thumb">
           <div class="cart-item-info">
             <div>
               <h4 class="cart-item-name">${item.name}</h4>
@@ -212285,7 +212310,7 @@ async function loadReviews() {
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     container.innerHTML = repeatedReviews.map(r => {
       const stars = Math.max(0, Math.min(5, Number(r.stars) || 0));
-      const img = /^https:\/\//.test(String(r.image || '')) ? r.image : '';
+      const img = /^https:\/\//.test(String(r.image || '')) ? fotoLocal(r.image) : '';
       return `
       <div class="review-card" style="background: var(--bg-card); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; flex-direction: column;">
         <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 12px;">
