@@ -528,6 +528,74 @@
     "hidden": false
   },
   {
+    "id": "stock-1798326000000",
+    "name": "Chelsea Visita 26/27",
+    "category": "sneakers",
+    "price": 650,
+    "retailPrice": 975,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "promo": {
+      "price": 450,
+      "until": "2027-01-07"
+    }
+  },
+  {
+    "id": "stock-1798326000001",
+    "name": "Inter Miami Local 26/27",
+    "category": "sneakers",
+    "price": 650,
+    "retailPrice": 975,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000001_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000001_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000001_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000001_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000001_3.jpg"
+    ],
+    "sizes": [
+      "XL"
+    ],
+    "promo": {
+      "price": 450,
+      "until": "2027-01-07"
+    }
+  },
+  {
+    "id": "stock-1798326000002",
+    "name": "América 110 Aniversario Niño (Playera + Short)",
+    "category": "sneakers",
+    "price": 650,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000002_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000002_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000002_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000002_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000002_3.jpg"
+    ],
+    "sizes": [
+      "3-4 años"
+    ],
+    "description": "Conjunto de niño: playera y short. Talla 3-4 años."
+  },
+  {
     "id": "stock-1796967600000",
     "name": "Monterrey Local 26/27",
     "category": "sneakers",
@@ -2195,8 +2263,7 @@
     ],
     "sizes": [
       "S",
-      "L",
-      "XL"
+      "L"
     ],
     "description": "",
     "soldOut": false,
