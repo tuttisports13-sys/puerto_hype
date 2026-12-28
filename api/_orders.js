@@ -12,14 +12,14 @@ function key() {
   return crypto.createHash('sha256').update(k).digest();
 }
 
-function encrypt(list) {
+export function encrypt(list) {
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv('aes-256-gcm', key(), iv);
   const data = Buffer.concat([cipher.update(JSON.stringify(list), 'utf8'), cipher.final()]);
   return { v: 1, iv: iv.toString('base64'), tag: cipher.getAuthTag().toString('base64'), data: data.toString('base64') };
 }
 
-function decrypt(box) {
+export function decrypt(box) {
   if (!box || !box.data) return [];
   const decipher = crypto.createDecipheriv('aes-256-gcm', key(), Buffer.from(box.iv, 'base64'));
   decipher.setAuthTag(Buffer.from(box.tag, 'base64'));
@@ -122,6 +122,7 @@ export function publicView(o) {
     createdAt: o.createdAt,
     lines: o.lines.map((l) => ({ id: l.id, name: l.name, size: l.size, quantity: l.quantity, total: l.total, customization: l.customization })),
     subtotal: o.subtotal,
+    descuento: o.descuento || null,
     shipping: o.shipping ? { carrier: o.shipping.carrier, service: o.shipping.service, total: o.shipping.total, days: o.shipping.days, personal: Boolean(o.shipping.personal) } : null,
     total: o.total,
     tracking: o.label && o.label.trackingNumber ? { number: o.label.trackingNumber, url: o.label.trackingUrl || '' } : null,

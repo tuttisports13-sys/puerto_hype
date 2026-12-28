@@ -20,7 +20,7 @@
 #mayoreo { margin-top: 8px; }
 
 /* Hypey se esconde mientras hay una ficha, el carrito, la cuenta o el pago abiertos */
-body:has(.qv-modal.open) #ai-chat-widget,
+body:has(.qv-modal.open, .auth-modal.open) #ai-chat-widget,
 body:has(.cart-drawer.open) #ai-chat-widget,
 body:has(.account-drawer.open) #ai-chat-widget,
 body:has(#ck-modal:not([hidden])) #ai-chat-widget { display: none; }
@@ -53,3 +53,16 @@ body:has(#ck-modal:not([hidden])) #ai-chat-widget { display: none; }
   #productos-header { margin-bottom: 14px; }
   #productos-header .section-badge-pill { display: none; }
 }
+
+/* Cuentas de usuario */
+.beneficio { margin: 10px 0; padding: 10px 14px; border: 0; border-radius: 10px; background: #fff7e0; color: #5c3b00; font: 700 .82rem/1.4 var(--font-body, sans-serif); text-align: center; }
+.beneficio[hidden] { display: none; }
+#account-beneficio { margin: 12px 20px 0; }
+button.beneficio { display: block; width: 100%; cursor: pointer; text-decoration: underline; }
+.order-guia { padding: 8px 14px; font-size: .8rem; }
+.clave { margin-bottom: 12px; font-size: .85rem; }
+.clave summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.clave form { display: grid; gap: 8px; padding-top: 6px; }
+.clave input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 16px; background: #fff; color: #0a0a0a; }
+.clave-msg { margin: 0; font-weight: 700; } .clave-msg.ok { color: #15803d; } .clave-msg.mal { color: #b91c1c; }
+.account-orders-list .order-card { flex-shrink: 0; }

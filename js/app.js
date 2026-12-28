@@ -211070,6 +211070,12 @@ function saveCart() {
   localStorage.setItem('puerto_hype_cart', JSON.stringify(AppState.cart));
 }
 
+function esMayoreo(id) {
+  if (id.startsWith('lote-')) return true;
+  const p = STOCK_PRODUCTS.find(x => x.id === id) || SPORTS_PRODUCTS.find(x => x.id === id);
+  return Boolean(p && p.category === 'mayoreo');
+}
+
 // Calcular totales y escala de descuentos
 function calculateWholesaleSummary() {
   const totalPieces = AppState.cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -211082,10 +211088,17 @@ function calculateWholesaleSummary() {
 
   const hasPreorderItems = AppState.cart.some(item => item.id.startsWith('po-'));
 
-  let extraDiscountPercent = 0;
+  // Descuento para usuarios con sesión: por pieza y sin mayoreo, igual que lo cobra el servidor
+  const cuenta = window.UserManager;
+  let extraDiscountPercent = cuenta ? cuenta.porcentaje() : 0;
   let tierLabel = 'Precio Mayoreo';
 
-  const discountAmount = Math.round(subtotal * (extraDiscountPercent / 100));
+  const discountAmount = !extraDiscountPercent ? 0 : AppState.cart.reduce((sum, item) => {
+    if (item.id.startsWith('po-') || esMayoreo(item.id)) return sum;
+    const unit = item.finalPrice || item.price;
+    return sum + (unit - cuenta.precioUsuario(unit)) * item.quantity;
+  }, 0);
+  if (!discountAmount) extraDiscountPercent = 0;
   const total = subtotal - discountAmount;
 
   return {
@@ -211256,9 +211269,9 @@ function sendOrderViaWhatsApp() {
 
   message += `\n━━━━━━━━━━━━━━━━━━━━━\n`;
   message += `📦 *Total de piezas:* ${summary.totalPieces} pzas\n`;
-  message += `💰 *Subtotal:* ${totalTextWA}\n`;
+  message += `💰 *Subtotal:* ${summary.extraDiscountPercent > 0 ? `$${summary.subtotal.toLocaleString()} MXN` : totalTextWA}\n`;
   if (summary.extraDiscountPercent > 0) {
-    message += `🏷️ *Descuento por volumen (-${summary.extraDiscountPercent}%):* -$${summary.discountAmount.toLocaleString()} MXN\n`;
+    message += `🏷️ *Descuento de usuario (-${summary.extraDiscountPercent}%):* -$${summary.discountAmount.toLocaleString()} MXN\n`;
   }
   message += `💳 *TOTAL FINAL ESTIMADO:* ${totalTextWA}\n\n`;
   

@@ -10,6 +10,7 @@ import { quote } from './_skydropx.js';
 import { createPreference, validSignature } from './_mercadopago.js';
 import { applyPayment, refreshLabel } from './_fulfill.js';
 import { stockForWeb } from './_stocksync.js';
+import { aplicarDescuento, readBeneficio, userFrom, vigente } from './_usuarios.js';
 
 const QUOTE_TTL_MS = 45 * 60 * 1000;
 const ESTADOS = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'Michoacán', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas'];
@@ -85,16 +86,33 @@ function preciosCliente(rates, piezas = 1, mayoreo = false) {
   return [{ ...r, costo: r.total, total, fijo: true, gratis: false, extendida }];
 }
 
-async function handleQuote(body) {
+/** Carrito con precio real y, si hay sesión de cliente y descuento activo, ya con su descuento. */
+async function cartFor(body, req) {
+  const conSesion = /(?:^|;\s*)ph_sesion=[\w.-]/.test(String((req.headers && req.headers.cookie) || ''));
+  const [cart, user, beneficio] = await Promise.all([
+    priceCart(body.items),
+    conSesion ? userFrom(req) : null,
+    conSesion || body.descuento ? readBeneficio().then(vigente) : null,
+  ]);
+  const pct = user && beneficio ? beneficio.porcentaje : 0;
+  // Nunca cobrar más de lo que el cliente vio en pantalla sin avisarle
+  if ((Number(body.descuento) || 0) > pct && !cart.lines.every((l) => l.mayoreo)) {
+    throw bad(user ? 'El descuento para usuarios cambió. Recarga la página para ver tu total.' : 'Tu sesión se cerró. Vuelve a entrar para usar tu descuento.');
+  }
+  return { cart: pct ? aplicarDescuento(cart, pct) : cart, user };
+}
+
+async function handleQuote(body, req) {
   if (!checkoutOn(body)) throw closed();
   const area = cleanArea(body.address);
-  const cart = await priceCart(body.items);
+  const { cart } = await cartFor(body, req);
   const q = await quote(area, cart.units || cart.pieces);
   if (!q.rates.length) throw bad('No encontramos paqueterías para ese código postal. Revisa tus datos o pídelo por WhatsApp.');
   const rates = preciosCliente(q.rates, cart.units || cart.pieces, cart.mayoreo);
   const token = sign({ qid: q.quotationId, rates, area: areaHash(area), pieces: cart.pieces, exp: Date.now() + QUOTE_TTL_MS });
   return {
     subtotal: cart.subtotal,
+    descuento: cart.descuento || null,
     pieces: cart.pieces,
     allInStock: cart.allInStock,
     lines: cart.lines.map((l) => ({ id: l.id, name: l.name, size: l.size, quantity: l.quantity, unit: l.unit, total: l.total })),
@@ -124,12 +142,14 @@ function cleanContact(a = {}) {
 
 async function handlePayPersonal(body, req) {
   const address = cleanContact(body.address);
-  const cart = await priceCart(body.items);
+  const { cart, user } = await cartFor(body, req);
   const order = {
     folio: newFolio(),
     accessToken: newAccessToken(),
     createdAt: new Date().toISOString(),
     status: 'pendiente_pago',
+    ...(user ? { userId: user.id, username: user.username } : {}),
+    ...(cart.descuento ? { descuento: cart.descuento } : {}),
     lines: cart.lines,
     pieces: cart.pieces,
     allInStock: cart.allInStock,
@@ -155,7 +175,7 @@ async function handlePay(body, req) {
   const rate = q.rates.find((r) => r.id === body.rateId);
   if (!rate) throw bad('Elige una paquetería');
 
-  const cart = await priceCart(body.items);
+  const { cart, user } = await cartFor(body, req);
   if (cart.pieces !== q.pieces) throw bad('Cambiaste el carrito. Vuelve a cotizar el envío.');
 
   const order = {
@@ -163,6 +183,8 @@ async function handlePay(body, req) {
     accessToken: newAccessToken(),
     createdAt: new Date().toISOString(),
     status: 'pendiente_pago',
+    ...(user ? { userId: user.id, username: user.username } : {}),
+    ...(cart.descuento ? { descuento: cart.descuento } : {}),
     lines: cart.lines,
     pieces: cart.pieces,
     units: cart.units || cart.pieces,
@@ -224,7 +246,7 @@ export default async function handler(req, res) {
   const body = req.body || {};
   try {
     let out;
-    if (body.action === 'quote') out = await handleQuote(body);
+    if (body.action === 'quote') out = await handleQuote(body, req);
     else if (body.action === 'pay') out = await handlePay(body, req);
     else if (body.action === 'status') out = await handleStatus(body);
     else return res.status(400).json({ error: 'Acción no válida' });

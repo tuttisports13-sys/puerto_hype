@@ -105,7 +105,7 @@
   $('#btn-logout').addEventListener('click', () => logout());
 
   // ---------------- navegación ----------------
-  const VIEWS = ['dashboard', 'orders', 'products', 'new', 'reviews', 'texts', 'hype'];
+  const VIEWS = ['dashboard', 'orders', 'users', 'products', 'new', 'reviews', 'texts', 'hype'];
   function go(view) {
     if (!VIEWS.includes(view)) view = 'dashboard';
     // "Agregar" siempre abre el formulario vacío, salvo cuando venimos de "Editar"
@@ -119,6 +119,7 @@
     if (location.hash !== `#${view}`) history.replaceState(null, '', `#${view}`);
     window.scrollTo({ top: 0 });
     if (view === 'orders') loadOrders();
+    if (view === 'users') loadUsers();
     if (view === 'reviews') { loadPending(); loadReviews(); }
     if (view === 'texts') loadTexts();
     if (view === 'hype') loadHype();
@@ -669,6 +670,52 @@
     } catch (err) { toast(err.message, 'error'); } finally { busy(false); }
   });
   $('#btn-reload-reviews').addEventListener('click', loadPending);
+
+  // ---------------- usuarios (cuentas de clientes) ----------------
+  async function loadUsers() {
+    const list = $('#user-list');
+    list.innerHTML = '<p class="empty">Cargando usuarios…</p>';
+    try {
+      const { usuarios, beneficio: b } = await api('auth', { action: 'admin-lista' });
+      $('#b-activo').checked = b.activo === true;
+      $('#b-pct').value = b.porcentaje || 5;
+      $('#b-hasta').value = b.hasta || '';
+      $('#users-count').textContent = usuarios.length;
+      $('#users-count').classList.toggle('hidden', !usuarios.length);
+      list.innerHTML = usuarios.map((u) => `
+        <div class="card" style="margin-bottom: 12px;" data-user="${esc(u.id)}" data-name="${esc(u.username)}">
+          <b>${esc(u.nombre)}</b> · @${esc(u.username)}
+          <p class="muted small">${esc(u.email)} · desde el ${new Date(u.createdAt).toLocaleDateString('es-MX')} · ${u.compras} compra${u.compras === 1 ? '' : 's'} en línea</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-uact="admin-clave">CONTRASEÑA NUEVA</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-uact="admin-borrar" style="margin-top: 6px;">BORRAR</button>
+          <p class="user-out" role="status"></p>
+        </div>`).join('') || '<p class="empty">Todavía no hay cuentas.</p>';
+    } catch (err) { list.innerHTML = `<p class="empty">${esc(err.message)}</p>`; }
+  }
+  $('#btn-reload-users').addEventListener('click', loadUsers);
+  $('#user-list').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-uact]');
+    if (!btn) return;
+    const card = btn.closest('[data-user]');
+    const clave = btn.dataset.uact === 'admin-clave';
+    if (!confirm(clave
+      ? `¿Crear una contraseña nueva para @${card.dataset.name}? La que tiene dejará de servir. Hazlo solo si estás seguro de que quien te la pide es el dueño de la cuenta.`
+      : `¿Borrar la cuenta de @${card.dataset.name}? No se puede deshacer. Sus pedidos no se borran.`)) return;
+    busy(true, clave ? 'Creando contraseña…' : 'Borrando…');
+    try {
+      const r = await api('auth', { action: btn.dataset.uact, id: card.dataset.user });
+      if (clave) card.querySelector('.user-out').innerHTML = `Contraseña nueva: <b>${esc(r.temporal)}</b>. Mándasela y pídele que la cambie en su cuenta. No se vuelve a mostrar.`;
+      else { toast('Cuenta borrada'); loadUsers(); }
+    } catch (err) { toast(err.message, 'error'); } finally { busy(false); }
+  });
+  $('#benefit-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    busy(true, 'Guardando descuento…');
+    try {
+      const { beneficio: b } = await api('auth', { action: 'admin-beneficio', beneficio: { activo: $('#b-activo').checked, porcentaje: $('#b-pct').value, hasta: $('#b-hasta').value } });
+      toast(b.activo ? `Listo: ${b.porcentaje}% para usuarios` : 'Descuento apagado');
+    } catch (err) { toast(err.message, 'error'); } finally { busy(false); }
+  });
 
   // ---------------- textos de la página ----------------
   let textsLoaded = false;

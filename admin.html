@@ -46,6 +46,7 @@
       <nav class="top-nav" aria-label="Secciones">
         <button type="button" class="nav-link active" data-view="dashboard">RESUMEN</button>
         <button type="button" class="nav-link" data-view="orders">PEDIDOS <span id="orders-badge" class="tag green hidden"></span></button>
+        <button type="button" class="nav-link" data-view="users">USUARIOS</button>
         <button type="button" class="nav-link" data-view="products">PRODUCTOS</button>
         <button type="button" class="nav-link" data-view="new">AGREGAR PRODUCTO</button>
         <button type="button" class="nav-link" data-view="reviews">RESEÑAS</button>
@@ -64,6 +65,7 @@
         <div id="stats" class="stats-grid"></div>
         <div class="quick-grid">
           <button type="button" class="quick-card" data-go="orders"><span class="icon-box">📦</span><b>PEDIDOS <span id="dash-orders" class="tag green hidden"></span></b><small>Pagos en línea y guías</small></button>
+          <button type="button" class="quick-card" data-go="users"><span class="icon-box">👤</span><b>USUARIOS</b><small>Cuentas y descuento</small></button>
           <button type="button" class="quick-card" data-go="new"><span class="icon-box">＋</span><b>AGREGAR PRODUCTO</b><small>Sube fotos, precio y tallas</small></button>
           <button type="button" class="quick-card" data-go="products"><span class="icon-box">✎</span><b>EDITAR PRODUCTOS</b><small>Precios, tallas, agotados</small></button>
           <button type="button" class="quick-card" data-go="reviews"><span class="icon-box">★</span><b>RESEÑAS <span id="dash-pending" class="tag amber hidden"></span></b><small>Aprueba lo que dicen tus clientes</small></button>
@@ -215,6 +217,25 @@
         <div id="order-list" class="order-list"></div>
       </section>
 
+      <!-- USUARIOS -->
+      <section id="view-users" class="view hidden">
+        <div class="section-head row">
+          <div>
+            <span class="section-tag">CLIENTES CON CUENTA</span>
+            <h2 class="section-title">USUARIOS <span id="users-count" class="tag green hidden"></span></h2>
+          </div>
+          <button type="button" id="btn-reload-users" class="btn btn-secondary btn-sm" title="Recargar">↻</button>
+        </div>
+        <form id="benefit-form" class="card" style="margin-bottom: 18px;">
+          <div class="card-title">DESCUENTO PARA USUARIOS <small>Se aplica solo al que compra con su sesión iniciada. No aplica en mayoreo.</small></div>
+          <label style="display: flex; gap: 10px; align-items: center; margin: 10px 0;"><input type="checkbox" id="b-activo" style="width: 20px; height: 20px;"> <b>Descuento prendido</b></label>
+          <label class="field"><span>Porcentaje (1 a 30)</span><input type="number" id="b-pct" min="1" max="30" step="1" inputmode="numeric" required></label>
+          <label class="field"><span>Último día <small>(vacío = sin fecha de fin)</small></span><input type="date" id="b-hasta" style="width: 100%; padding: 13px 14px; border: 1.5px solid #e5e7eb; border-radius: 10px; font: inherit;"></label>
+          <div class="editor-actions"><button type="submit" class="btn btn-primary">GUARDAR DESCUENTO</button></div>
+        </form>
+        <div id="user-list" class="order-list"></div>
+      </section>
+
       <section id="view-reviews" class="view hidden">
         <div class="section-head row">
           <div>
@@ -312,6 +333,6 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <div id="busy" class="busy hidden"><div class="busy-box"><span class="loader"></span><span id="busy-text">Guardando…</span></div></div>
 
-  <script src="js/admin.js?v=15"></script>
+  <script src="js/admin.js?v=16"></script>
 </body>
 </html>

@@ -6,20 +6,34 @@ const UserManager = (function() {
   const ACTIVE_USER_KEY = 'puerto_hype_active_user';
   const ORDERS_KEY = 'puerto_hype_orders_db';
 
-  function _loadUsers() {
+  // Las cuentas viejas vivían solo en este navegador, con la contraseña a la vista: se borran.
+  try { localStorage.removeItem(USERS_KEY); } catch (e) { /* sin almacenamiento */ }
+
+  let beneficio = null;   // { porcentaje, hasta } si hay descuento para usuarios activo
+  let pedidosWeb = [];    // pedidos pagados en línea, vienen del servidor
+
+  async function api(payload) {
+    let res;
     try {
-      return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      res = await fetch('/api/auth', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     } catch (e) {
-      return [];
+      return { success: false, error: 'No hay conexión. Intenta de nuevo.' };
     }
+    const data = await res.json().catch(() => ({}));
+    return res.ok && data.success ? data : { success: false, status: res.status, error: data.error || 'No pudimos conectar. Intenta de nuevo.' };
   }
 
-  function _saveUsers(users) {
+  // La sesión va en una cookie segura; aquí solo se guarda el nombre para pintarlo al instante
+  function _setUser(user) {
     try {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    } catch (e) {
-      console.error('Error saving users:', e);
-    }
+      if (user) localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(user));
+      else localStorage.removeItem(ACTIVE_USER_KEY);
+    } catch (e) { /* sin almacenamiento */ }
+    if (!user) pedidosWeb = [];
+  }
+  function _pintar() {
+    updateUserUI();
+    if (typeof window.updateCartUI === 'function') window.updateCartUI();
   }
 
   function _loadOrders() {
@@ -47,110 +61,64 @@ const UserManager = (function() {
     }
   }
 
-  function registerUser(username, email, password) {
-    const rawUsername = (username || '').trim();
-    const cleanUsername = rawUsername.replace(/^@/, '').replace(/\s+/g, '_');
-    const cleanEmail = (email || '').trim().toLowerCase();
-    const cleanPassword = (password || '').trim();
-
-    if (!cleanUsername || cleanUsername.length < 3) {
-      return { success: false, error: 'El nombre de usuario debe tener al menos 3 caracteres.' };
-    }
-    if (!/^[a-zA-Z0-9_.-]+$/.test(cleanUsername)) {
-      return { success: false, error: 'El usuario solo puede contener letras, números, puntos o guiones bajos.' };
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(cleanEmail)) {
-      return { success: false, error: 'Por favor ingresa un correo electrónico válido.' };
-    }
-    if (!cleanPassword || cleanPassword.length < 4) {
-      return { success: false, error: 'La contraseña debe tener mínimo 4 caracteres.' };
-    }
-
-    const users = _loadUsers();
-    const usernameTaken = users.some(u => u.username.toLowerCase() === cleanUsername.toLowerCase());
-    if (usernameTaken) {
-      return { success: false, error: `El nombre de usuario @${cleanUsername} ya está ocupado. Elige otro.` };
-    }
-    const emailTaken = users.some(u => u.email.toLowerCase() === cleanEmail);
-    if (emailTaken) {
-      return { success: false, error: 'Este correo ya tiene una cuenta registrada. Intenta Iniciar Sesión.' };
-    }
-
-    const newUser = {
-      id: 'usr_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
-      username: cleanUsername,
-      email: cleanEmail,
-      password: cleanPassword,
-      createdAt: new Date().toISOString()
-    };
-
-    users.push(newUser);
-    _saveUsers(users);
-
-    const safeUser = {
-      id: newUser.id,
-      username: newUser.username,
-      email: newUser.email,
-      createdAt: newUser.createdAt
-    };
-    localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(safeUser));
-
-    // Vincular pedidos huérfanos generados en esta sesión si existen
+  async function registerUser(datos) {
+    const r = await api({ action: 'registro', ...datos });
+    if (!r.success) return r;
+    _setUser(r.user);
+    beneficio = r.beneficio || null;
+    // Los pedidos por WhatsApp que hizo aquí como invitado pasan a su cuenta
     const orders = _loadOrders();
     orders.forEach(o => {
       if (!o.userId || o.userId.startsWith('guest_')) {
-        o.userId = safeUser.id;
-        o.username = safeUser.username;
-        o.email = safeUser.email;
+        o.userId = r.user.id;
+        o.username = r.user.username;
+        o.email = r.user.email;
       }
     });
     _saveOrders(orders);
-
-    updateUserUI();
-    return { success: true, user: safeUser };
+    _pintar();
+    return r;
   }
 
-  function loginUser(identifier, password) {
-    const cleanId = (identifier || '').trim().toLowerCase().replace(/^@/, '');
-    const cleanPassword = (password || '').trim();
-
-    if (!cleanId || !cleanPassword) {
-      return { success: false, error: 'Por favor completa todos los campos.' };
-    }
-
-    const users = _loadUsers();
-    const user = users.find(u => 
-      u.username.toLowerCase() === cleanId || 
-      u.email.toLowerCase() === cleanId
-    );
-
-    if (!user) {
-      return { success: false, error: 'No encontramos ninguna cuenta con ese usuario o correo.' };
-    }
-
-    if (user.password !== cleanPassword) {
-      return { success: false, error: 'Contraseña incorrecta. Inténtalo de nuevo.' };
-    }
-
-    const safeUser = {
-      id: user.id,
-      username: user.username,
-      email: user.email,
-      createdAt: user.createdAt
-    };
-
-    localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(safeUser));
-    updateUserUI();
-
-    return { success: true, user: safeUser };
+  async function loginUser(identifier, password) {
+    const r = await api({ action: 'entrar', identifier, password });
+    if (!r.success) return r;
+    _setUser(r.user);
+    beneficio = r.beneficio || null;
+    _pintar();
+    return r;
   }
 
-  function logoutUser() {
-    localStorage.removeItem(ACTIVE_USER_KEY);
-    updateUserUI();
-    return { success: true };
+  async function logoutUser() {
+    const r = await api({ action: 'salir' });
+    if (!r.success) return r;
+    _setUser(null);
+    _pintar();
+    return r;
   }
+
+  const changePassword = (actual, nueva) => api({ action: 'clave', actual, nueva });
+
+  /** Pregunta al servidor quién está conectado y si hay descuento para usuarios. */
+  async function refresh() {
+    const r = await api({ action: 'yo' });
+    if (!r.success) return; // sin conexión: se queda como estaba, sin descuento
+    _setUser(r.user);
+    beneficio = r.beneficio || null;
+    _pintar();
+  }
+
+  async function loadWebOrders() {
+    const r = await api({ action: 'pedidos' });
+    if (!r.success) return false;
+    pedidosWeb = r.pedidos || [];
+    return true;
+  }
+
+  // Misma cuenta que aplicarDescuento() en api/_usuarios.js; el que cobra siempre es el servidor
+  const getBeneficio = () => beneficio;
+  const porcentaje = () => (getCurrentUser() && beneficio ? beneficio.porcentaje : 0);
+  const precioUsuario = (unit) => Math.round(unit * (100 - porcentaje()) / 100);
 
   function saveOrder(orderData) {
     const user = getCurrentUser();
@@ -206,6 +174,13 @@ const UserManager = (function() {
     registerUser,
     loginUser,
     logoutUser,
+    changePassword,
+    refresh,
+    loadWebOrders,
+    getWebOrders: () => pedidosWeb,
+    getBeneficio,
+    porcentaje,
+    precioUsuario,
     saveOrder,
     getUserOrders
   };
@@ -255,14 +230,14 @@ function switchAuthTab(tab) {
     if (formLogin) formLogin.style.display = 'none';
     if (formRegister) formRegister.style.display = 'flex';
     if (title) title.textContent = 'CREAR TU CUENTA';
-    if (subtitle) subtitle.textContent = 'Elige tu nombre de usuario y correo para guardar tu historial de compras.';
+    if (subtitle) subtitle.textContent = 'Guarda tus pedidos y recibe descuentos solo para usuarios.';
   } else {
     if (tabRegister) tabRegister.classList.remove('active');
     if (tabLogin) tabLogin.classList.add('active');
     if (formRegister) formRegister.style.display = 'none';
     if (formLogin) formLogin.style.display = 'flex';
     if (title) title.textContent = 'INICIAR SESIÓN';
-    if (subtitle) subtitle.textContent = 'Accede a tus compras, rastrea tus pedidos y obtén beneficios exclusivos.';
+    if (subtitle) subtitle.textContent = 'Mira tus pedidos y usa tus descuentos de usuario.';
   }
 }
 
@@ -281,47 +256,56 @@ function clearAuthAlert() {
   alertEl.textContent = '';
 }
 
+async function enviarAuth(form, trabajo) {
+  const btn = form.querySelector('[type="submit"]');
+  if (btn.disabled) return;
+  const texto = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'UN MOMENTO…';
+  clearAuthAlert();
+  try { await trabajo(); } finally { btn.disabled = false; btn.textContent = texto; }
+}
+
 function handleLoginSubmit(event) {
   event.preventDefault();
   const idInput = document.getElementById('login-identifier');
   const passInput = document.getElementById('login-password');
-  if (!idInput || !passInput) return;
-
-  const res = UserManager.loginUser(idInput.value, passInput.value);
-  if (!res.success) {
-    showAuthAlert(res.error, 'error');
-  } else {
-    showAuthAlert(`¡Bienvenido de vuelta, @${res.user.username}!`, 'success');
-    setTimeout(() => {
-      closeAuthModal();
-      openAccountDrawer();
-      if (typeof showToast === 'function') {
-        showToast(`Sesión iniciada como @${res.user.username}`);
-      }
-    }, 400);
-  }
+  return enviarAuth(event.target, async () => {
+    const res = await UserManager.loginUser(idInput.value, passInput.value);
+    if (!res.success) return showAuthAlert(res.error, 'error');
+    passInput.value = '';
+    closeAuthModal();
+    openAccountDrawer();
+    if (typeof showToast === 'function') showToast(`¡Bienvenido de vuelta, @${res.user.username}!`);
+  });
 }
 
 function handleRegisterSubmit(event) {
   event.preventDefault();
-  const userInput = document.getElementById('register-username');
-  const emailInput = document.getElementById('register-email');
-  const passInput = document.getElementById('register-password');
-  if (!userInput || !emailInput || !passInput) return;
+  const v = (id) => document.getElementById(id).value;
+  return enviarAuth(event.target, async () => {
+    const res = await UserManager.registerUser({
+      nombre: v('register-name'), username: v('register-username'), email: v('register-email'), password: v('register-password'),
+    });
+    if (!res.success) return showAuthAlert(res.error, 'error');
+    document.getElementById('register-password').value = '';
+    closeAuthModal();
+    openAccountDrawer();
+    if (typeof showToast === 'function') showToast(`¡Cuenta creada! Bienvenido, @${res.user.username}`);
+  });
+}
 
-  const res = UserManager.registerUser(userInput.value, emailInput.value, passInput.value);
-  if (!res.success) {
-    showAuthAlert(res.error, 'error');
-  } else {
-    showAuthAlert(`¡Cuenta creada con éxito! Bienvenido @${res.user.username}`, 'success');
-    setTimeout(() => {
-      closeAuthModal();
-      openAccountDrawer();
-      if (typeof showToast === 'function') {
-        showToast(`¡Cuenta creada! Bienvenido @${res.user.username}`);
-      }
-    }, 450);
-  }
+async function handleChangePassword(event) {
+  event.preventDefault();
+  const form = event.target;
+  const msg = document.getElementById('clave-msg');
+  const btn = form.querySelector('[type="submit"]');
+  btn.disabled = true;
+  const res = await UserManager.changePassword(form.actual.value, form.nueva.value);
+  btn.disabled = false;
+  msg.textContent = res.success ? 'Listo, tu contraseña cambió.' : res.error;
+  msg.className = 'clave-msg ' + (res.success ? 'ok' : 'mal');
+  if (res.success) form.reset();
 }
 
 function openAccountDrawer() {
@@ -330,6 +314,7 @@ function openAccountDrawer() {
   if (!drawer || !overlay) return;
 
   renderAccountOrders();
+  UserManager.loadWebOrders().then((ok) => { if (ok) renderAccountOrders(); });
   drawer.classList.add('open');
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -343,14 +328,26 @@ function closeAccountDrawer() {
   document.body.style.overflow = '';
 }
 
-function handleLogout() {
-  if (confirm('¿Deseas cerrar tu sesión?')) {
-    UserManager.logoutUser();
-    closeAccountDrawer();
-    if (typeof showToast === 'function') {
-      showToast('Has cerrado sesión correctamente');
-    }
-  }
+async function handleLogout() {
+  if (!confirm('¿Deseas cerrar tu sesión?')) return;
+  const res = await UserManager.logoutUser();
+  if (res.success) closeAccountDrawer();
+  if (typeof showToast === 'function') showToast(res.success ? 'Has cerrado sesión correctamente' : res.error);
+}
+
+// Aviso del descuento para usuarios: en el registro, en la cuenta y en el carrito
+function pintarBeneficio(user) {
+  const b = UserManager.getBeneficio();
+  const vence = b && b.hasta ? ` Hasta el ${new Date(`${b.hasta}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.` : '';
+  const pon = (id, texto) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = texto;
+    el.hidden = !texto;
+  };
+  pon('auth-beneficio', b ? `🎁 ${b.porcentaje}% de descuento por tener cuenta.${vence} No aplica en mayoreo.` : '');
+  pon('account-beneficio', b && user ? `🎁 Tienes ${b.porcentaje}% de descuento.${vence} Se aplica solo en tu carrito. No aplica en mayoreo.` : '');
+  pon('cart-beneficio', b && !user ? `🎁 Crea tu cuenta y llévate ${b.porcentaje}% de descuento` : '');
 }
 
 function updateUserUI() {
@@ -399,20 +396,46 @@ function updateUserUI() {
     }
   }
 
+  const nombreEl = document.getElementById('account-nombre');
+  if (nombreEl) nombreEl.textContent = user && user.nombre ? user.nombre : '';
+  pintarBeneficio(user);
   renderAccountOrders();
+}
+
+const ESTADO_WEB = {
+  pagado: '✅ Pagado', guia_lista: '📦 Guía lista', enviado: '🚚 Enviado', pendiente_pago: '⏳ Esperando pago', rechazado: '⚠️ Pago rechazado',
+};
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+// Pedido pagado en línea con la misma forma que los de WhatsApp, para pintarlos juntos
+function pedidoWebATarjeta(o) {
+  const catalogo = typeof STOCK_PRODUCTS !== 'undefined' ? STOCK_PRODUCTS.concat(SPORTS_PRODUCTS) : [];
+  return {
+    folio: o.folio, date: o.createdAt, status: ESTADO_WEB[o.status] || 'En revisión', enLinea: true,
+    pagado: ['pagado', 'guia_lista', 'enviado'].includes(o.status),
+    items: o.lines.map((l) => ({
+      name: l.name, size: l.size, quantity: l.quantity, price: l.total / l.quantity, isCustom: Boolean(l.customization),
+      image: (catalogo.find((p) => p.id === l.id) || {}).image || '',
+    })),
+    totalPieces: o.lines.reduce((s, l) => s + l.quantity, 0), total: o.total, tracking: o.tracking,
+  };
 }
 
 function renderAccountOrders() {
   const user = UserManager.getCurrentUser();
-  const orders = UserManager.getUserOrders(user ? user.id : null);
+  const orders = UserManager.getWebOrders().map(pedidoWebATarjeta)
+    .concat(UserManager.getUserOrders(user ? user.id : null))
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
   const container = document.getElementById('account-orders-list');
   const totalOrdersEl = document.getElementById('account-total-orders');
   const totalPiecesEl = document.getElementById('account-total-pieces');
   const countPill = document.getElementById('account-orders-count-pill');
 
-  const totalPieces = orders.reduce((sum, o) => sum + (o.totalPieces || 0), 0);
+  // Los pagos en línea solo cuentan como compra si ya se pagaron
+  const compras = orders.filter((o) => !o.enLinea || o.pagado);
+  const totalPieces = compras.reduce((sum, o) => sum + (o.totalPieces || 0), 0);
 
-  if (totalOrdersEl) totalOrdersEl.textContent = orders.length;
+  if (totalOrdersEl) totalOrdersEl.textContent = compras.length;
   if (totalPiecesEl) totalPiecesEl.textContent = totalPieces;
   if (countPill) countPill.textContent = `${orders.length} pedido${orders.length === 1 ? '' : 's'}`;
 
@@ -428,7 +451,7 @@ function renderAccountOrders() {
           </svg>
         </div>
         <h4>No tienes compras registradas aún</h4>
-        <p>Agrega productos al carrito y haz tu pedido por WhatsApp para ver aquí tu historial y folio de seguimiento.</p>
+        <p>Compra con tu sesión iniciada y aquí verás tus pedidos y tu número de guía.</p>
         <button class="btn btn-primary" onclick="closeAccountDrawer(); window.resetView();" style="margin-top: 14px; font-size: 0.8rem; padding: 10px 18px;">
           EXPLORAR CATÁLOGO
         </button>
@@ -448,11 +471,11 @@ function renderAccountOrders() {
 
     const itemsHtml = (order.items || []).map(item => `
       <div class="order-item-row">
-        <img src="${item.image || 'images/stock/IMG_2245.jpg'}" alt="${item.name}" class="order-item-thumb" onerror="this.src='https://images.unsplash.com/photo-1552346154-21d32810aba3?w=100'">
+        <img src="${escHtml(item.image) || 'images/stock/IMG_2245.jpg'}" alt="${escHtml(item.name)}" class="order-item-thumb" onerror="this.src='https://images.unsplash.com/photo-1552346154-21d32810aba3?w=100'">
         <div class="order-item-details">
-          <div class="order-item-title">${item.name}</div>
+          <div class="order-item-title">${escHtml(item.name)}</div>
           <div class="order-item-meta">
-            <span>Talla: <strong>${item.size}</strong></span>
+            <span>Talla: <strong>${escHtml(item.size)}</strong></span>
             <span>Cant: <strong>${item.quantity}</strong></span>
             ${item.isCustom ? '<span style="color:var(--neon-lime)">• Personalizado</span>' : ''}
           </div>
@@ -468,7 +491,7 @@ function renderAccountOrders() {
       : (order.hasPreorderItems ? 'Por Cotizar' : '$0 MXN');
 
     const whatsappMessage = encodeURIComponent(
-      `Hola Puerto Hype! Quiero consultar el estatus de mi pedido *${order.folio}* realizado el ${formattedDate}. Nombre: @${order.username || 'Cliente'}.`
+      `Hola Puerto Hype! Quiero consultar el estatus de mi pedido *${order.folio}* realizado el ${formattedDate}. Usuario: @${(user && user.username) || order.username || 'Cliente'}.`
     );
 
     return `
@@ -479,7 +502,7 @@ function renderAccountOrders() {
             <span class="order-date">${formattedDate}</span>
           </div>
           <span class="order-status-badge ${order.statusBadge || 'badge-registered'}">
-            🟢 Registrado
+            ${escHtml(order.enLinea ? order.status : '🟢 Registrado')}
           </span>
         </div>
 
@@ -487,6 +510,7 @@ function renderAccountOrders() {
           ${itemsHtml}
         </div>
 
+        ${order.tracking ? `<div class="order-guia">Guía: <strong>${escHtml(order.tracking.number)}</strong>${/^https:\/\//.test(order.tracking.url) ? ` · <a href="${escHtml(order.tracking.url)}" target="_blank" rel="noopener">Rastrear ↗</a>` : ''}</div>` : ''}
         <div class="order-card-footer">
           <div class="order-total-info">
             <span class="order-total-label">Total (${order.totalPieces || 1} pzas):</span>
@@ -505,4 +529,5 @@ function renderAccountOrders() {
 // Inicializar al cargar
 document.addEventListener('DOMContentLoaded', () => {
   updateUserUI();
+  UserManager.refresh();
 });

@@ -116,13 +116,17 @@
     state.quote = null; state.rateId = null; state.areaKey = '';
     const d = store.get(FORM_KEY) || {};
     const pieces = cart().reduce((s, i) => s + i.quantity, 0);
-    const subtotal = cart().reduce((s, i) => s + (i.finalPrice || i.price) * i.quantity, 0);
+    const resumen = calculateWholesaleSummary(); // ya trae el descuento de usuario
+    const subtotal = resumen.total;
+    state.descuento = resumen.extraDiscountPercent;
+    const cuenta = window.UserManager ? UserManager.getCurrentUser() : null;
     state.subtotal = subtotal;
     medir('InitiateCheckout', cart(), subtotal);
     const modo = d.modo === 'personal' ? 'personal' : 'envio';
     open(`
       <form id="ck-form" class="ck-form" novalidate>
         <div class="ck-summary"><span>${pieces} pieza${pieces === 1 ? '' : 's'}</span><b>${money(subtotal)} MXN</b></div>
+        ${state.descuento ? `<p class="ck-note">🎁 Ya trae tu <b>${state.descuento}% de usuario</b>: ahorras ${money(resumen.discountAmount)}.</p>` : ''}
 
         <fieldset class="ck-group">
           <legend>¿CÓMO LO QUIERES RECIBIR?</legend>
@@ -141,10 +145,10 @@
 
         <fieldset class="ck-group">
           <legend id="ck-datos-title">TUS DATOS</legend>
-          ${field('nombre', 'Nombre completo', 'autocomplete="name" required maxlength="60"', d.nombre)}
+          ${field('nombre', 'Nombre completo', 'autocomplete="name" required maxlength="60"', d.nombre || (cuenta && cuenta.nombre))}
           <div class="ck-row">
             ${field('telefono', 'WhatsApp (10 números)', 'type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14"', d.telefono)}
-            ${field('email', 'Correo', 'type="email" autocomplete="email" maxlength="80"', d.email)}
+            ${field('email', 'Correo', 'type="email" autocomplete="email" maxlength="80"', d.email || (cuenta && cuenta.email))}
           </div>
         </fieldset>
 
@@ -291,7 +295,7 @@
     if (modo === 'personal') {
       btn.textContent = 'ABRIENDO MERCADO PAGO…';
       try {
-        const r = await api({ action: 'pay', entrega: 'personal', items: cartLines(), address: { nombre: v.nombre, telefono: v.telefono, email: v.email }, prueba: testMode() });
+        const r = await api({ action: 'pay', entrega: 'personal', items: cartLines(), descuento: state.descuento, address: { nombre: v.nombre, telefono: v.telefono, email: v.email }, prueba: testMode() });
         store.set(LAST_KEY, { folio: r.folio, at: Date.now() });
         irAPagar(r.url, state.subtotal);
       } catch (ex) {
@@ -306,7 +310,7 @@
       btn.textContent = 'COTIZANDO ENVÍO…';
       $('#ck-shipping').innerHTML = '<p class="ck-loading">Buscando las mejores paqueterías para tu código postal…</p>';
       try {
-        state.quote = await api({ action: 'quote', items: cartLines(), address: v, prueba: testMode() });
+        state.quote = await api({ action: 'quote', items: cartLines(), descuento: state.descuento, address: v, prueba: testMode() });
         state.areaKey = areaKey(v);
         state.rateId = state.quote.rates[0].id;
         renderRates();
@@ -320,7 +324,7 @@
 
     btn.textContent = 'ABRIENDO MERCADO PAGO…';
     try {
-      const r = await api({ action: 'pay', items: cartLines(), address: v, quoteToken: state.quote.quoteToken, rateId: state.rateId, prueba: testMode() });
+      const r = await api({ action: 'pay', items: cartLines(), descuento: state.descuento, address: v, quoteToken: state.quote.quoteToken, rateId: state.rateId, prueba: testMode() });
       store.set(LAST_KEY, { folio: r.folio, at: Date.now() });
       const envio = state.quote.rates.find((x) => x.id === state.rateId) || state.quote.rates[0];
       irAPagar(r.url, state.quote.subtotal + envio.total);
