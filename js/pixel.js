@@ -71,6 +71,9 @@
   });
 
   // Espera a que checkout.js limpie la dirección (lo hace en DOMContentLoaded)
-  function luego() { setTimeout(iniciar, 0); }
+  function luego() {
+    setTimeout(iniciar, 0);
+    if (/[?&]medir=0/.test(location.search) && typeof showToast === 'function') showToast('Listo: tus visitas ya no se miden en este navegador');
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', luego); else luego();
 })();
