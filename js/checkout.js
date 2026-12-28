@@ -149,7 +149,7 @@
           ${field('referencias', 'Referencias (opcional)', 'maxlength="120" placeholder="Entre calles, color de la casa…"', d.referencias)}
         </fieldset>
 
-        <div id="ck-personal" class="ck-note" hidden>Te escribimos por <b>WhatsApp</b> para quedar en el punto y la hora de entrega en <b>Veracruz o Boca del Río</b>. Puedes pagar ahora con tarjeta o al recibir.</div>
+        <div id="ck-personal" class="ck-note" hidden>Te escribimos por <b>WhatsApp</b> para quedar en el punto y la hora de entrega en <b>Veracruz o Boca del Río</b>. Puedes pagar ahora (tarjeta, OXXO o SPEI) o al recibir.</div>
         <div id="ck-alert" class="ck-alert" hidden></div>
         <div id="ck-shipping"></div>
         <button type="submit" id="ck-submit" class="ck-btn">VER OPCIONES DE ENVÍO</button>
@@ -179,7 +179,7 @@
     if (personal) {
       state.quote = null; state.rateId = null;
       $('#ck-shipping').innerHTML = `<div class="ck-totals"><div><span>Productos</span><b>${money(state.subtotal)}</b></div><div><span>Entrega personal</span><b>GRATIS</b></div><div class="ck-grand"><span>TOTAL</span><b>${money(state.subtotal)} MXN</b></div></div>`;
-      $('#ck-submit').textContent = `PAGAR ${money(state.subtotal)} AHORA CON TARJETA`;
+      $('#ck-submit').textContent = `PAGAR ${money(state.subtotal)} AHORA EN LÍNEA`;
     } else if (!state.quote) {
       $('#ck-shipping').innerHTML = '';
       $('#ck-submit').textContent = 'VER OPCIONES DE ENVÍO';

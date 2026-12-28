@@ -210284,7 +210284,10 @@ const PREORDER_PRODUCTS = [
 const AppState = {
   currentMode: 'stock', // 'stock' or 'preorder'
   cart: JSON.parse(localStorage.getItem('puerto_hype_cart') || '[]').map(item => ({ ...item, cartItemId: item.cartItemId || Date.now().toString() + Math.random().toString() })),
-  currentFilter: 'all',
+  currentFilter: 'jerseys',
+  equipo: '',      // chip de equipo elegido (solo jerseys en stock)
+  verTodo: false,  // la portada enseña unos cuantos y el botón abre el resto
+  inicio: true,    // recién abierta: no se ofrece compartir carpeta
   searchQuery: '',
   whatsappNumber: '522291018739'
 };
@@ -210511,11 +210514,58 @@ if (document.readyState === 'loading') {
   initApp();
 }
 
+// --- Portada: equipos, orden y precio "desde" ---
+const EQUIPOS = [
+  ['Cruz Azul', /cruz azul/i], ['Chivas', /chivas/i], ['América', /am[eé]rica/i], ['Real Madrid', /madrid/i],
+  ['Barcelona', /barcelona/i], ['PSG', /psg/i], ['Toluca', /toluca/i], ['Pumas', /pumas/i], ['Tigres', /tigres/i],
+  ['Monterrey', /monterrey/i], ['Bayern', /bayern/i], ['Chelsea', /chelsea/i], ['Liverpool', /liverpool/i],
+  ['Arsenal', /arsenal/i], ['Man. City', /manchester city/i], ['Man. United', /manchester united/i], ['Selecciones', /m[eé]xico|argentina|portugal|francia/i],
+];
+// Los que salen primero en la portada, en este orden (si se agotan, bajan solos)
+const DESTACADOS = ['stock-1791935852924', 'stock-1791935998863', 'stock-1791935648432', 'stock-1791926295642', 'stock-1791926341653', 'stock-1791926192089',
+  'stock-1791926556795', 'stock-1791926696766', 'stock-1791935736730', 'stock-1791936156978', 'stock-1795403120195', 'stock-1791936058896'];
+const TITULOS_STOCK = { jerseys: 'JERSEYS LISTOS PARA ENVIAR', mayoreo: 'LOTES DE MAYOREO', calzado: 'CALZADO EN STOCK', outlet: 'OUTLET Y PIEZAS ÚNICAS', all: 'TODO EN STOCK' };
+
+function ordenJersey(p) {
+  if (p.soldOut) return 9000;
+  const i = DESTACADOS.indexOf(p.id);
+  return i >= 0 ? i : (p.onSale ? 100 + p.price : 5000);
+}
+
+function pintarPortada() {
+  const buscando = AppState.searchQuery.trim().length > 0;
+  const enStock = AppState.currentMode === 'stock';
+  if (enStock) {
+    const titulo = document.getElementById('section-title-dynamic');
+    const tag = document.getElementById('section-tag-dynamic');
+    if (titulo) titulo.textContent = buscando ? 'RESULTADOS' : (TITULOS_STOCK[AppState.currentFilter] || TITULOS_STOCK.all);
+    if (tag) { tag.textContent = 'EN STOCK EN VERACRUZ'; tag.style.color = ''; }
+  }
+  const jerseys = STOCK_PRODUCTS.filter(p => stockGroup(p) === 'jerseys' && !p.soldOut);
+  const caja = document.getElementById('ph-equipos');
+  if (caja) {
+    caja.hidden = !(enStock && AppState.currentFilter === 'jerseys' && !buscando);
+    caja.innerHTML = EQUIPOS.filter(([, re]) => jerseys.some(p => re.test(p.name)))
+      .map(([n]) => `<button type="button" class="ph-equipo" data-equipo="${n}" aria-pressed="${AppState.equipo === n}">${n}</button>`).join('');
+  }
+  // Precio "desde" real: cuando acaba la promo cambia solo y se quita el precio tachado
+  const base = jerseys.filter(p => !/niñ[oa]/i.test(p.name)).sort((x, y) => x.price - y.price)[0];
+  const precio = document.getElementById('ph-precio');
+  const antes = document.getElementById('ph-antes');
+  if (base && precio) precio.textContent = '$' + base.price;
+  if (base && antes) {
+    antes.hidden = !base.onSale;
+    if (base.onSale) { antes.textContent = '$' + base.regularPrice; antes.setAttribute('aria-label', `antes ${base.regularPrice} pesos`); }
+  }
+}
+
 // Renderizar la cuadrícula de productos con filtrado
 function renderProducts() {
   const container = document.getElementById('products-grid');
   if (!container) return;
   updateFolderShareBar();
+  pintarPortada();
+  const equipoRe = AppState.currentMode === 'stock' && AppState.currentFilter === 'jerseys' ? (EQUIPOS.find(e => e[0] === AppState.equipo) || [])[1] : null;
 
 let currentProducts = STOCK_PRODUCTS;
 if (AppState.currentMode === 'preorder') currentProducts = PREORDER_PRODUCTS;
@@ -210537,14 +210587,20 @@ if (AppState.currentMode === 'preorder-sports') currentProducts = SPORTS_PRODUCT
     // Validar nombre
     const matchesSearch = prod.name.toLowerCase().includes(AppState.searchQuery.toLowerCase());
     
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesSearch && (isSearching || !equipoRe || equipoRe.test(prod.name));
   });
 
 
   // En "TODOS" del stock, las jerseys van primero y luego todo lo demás
+  if (AppState.currentMode === 'stock' && AppState.currentFilter === 'jerseys') {
+    filtered.sort((x, y) => ordenJersey(x) - ordenJersey(y));
+  }
   if (AppState.currentMode === 'stock' && AppState.currentFilter === 'all') {
     filtered.sort((x, y) => (stockGroup(x) === 'jerseys' ? 0 : 1) - (stockGroup(y) === 'jerseys' ? 0 : 1));
   }
+
+  const verTodoBtn = document.getElementById('ph-ver-todo');
+  if (verTodoBtn) verTodoBtn.hidden = true;
 
   if (filtered.length === 0) {
     container.innerHTML = `
@@ -210558,7 +210614,14 @@ if (AppState.currentMode === 'preorder-sports') currentProducts = SPORTS_PRODUCT
     return;
   }
 
-  container.innerHTML = filtered.map(product => {
+  const limite = window.innerWidth >= 1360 ? 15 : 12;
+  const recortar = AppState.currentMode === 'stock' && ['jerseys', 'all'].includes(AppState.currentFilter) && !AppState.verTodo && !AppState.equipo && !AppState.searchQuery.trim() && filtered.length > limite;
+  if (verTodoBtn && recortar) {
+    verTodoBtn.hidden = false;
+    verTodoBtn.textContent = AppState.currentFilter === 'jerseys' ? `VER LOS ${filtered.length} JERSEYS` : `VER LOS ${filtered.length} PRODUCTOS`;
+  }
+
+  container.innerHTML = (recortar ? filtered.slice(0, limite) : filtered).map(product => {
     // "NUEVO" solo en productos subidos en los últimos 14 días (el id del admin lleva la fecha: stock-<ms>)
     const addedAt = parseInt(String(product.id).replace(/^stock-/, ''), 10);
     const isRecent = addedAt > 1e12 && Date.now() - addedAt < 14 * 24 * 60 * 60 * 1000;
@@ -210658,6 +210721,24 @@ function openSportsFolder(filter) {
 }
 
 function setupEventListeners() {
+  // Cambiar de sección o filtro empieza limpio. En captura: corre antes que los demás escuchadores.
+  document.addEventListener('click', (e) => {
+    const modo = e.target.closest('#btn-stock, #btn-preorder, #btn-preorder-sports');
+    if (!modo && !e.target.closest('.filter-pill')) return;
+    AppState.equipo = '';
+    AppState.verTodo = false;
+    AppState.inicio = Boolean(modo && modo.id === 'btn-stock');
+  }, true);
+  document.getElementById('ph-equipos')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.ph-equipo');
+    if (!b) return;
+    const x = e.currentTarget.scrollLeft;
+    AppState.equipo = AppState.equipo === b.dataset.equipo ? '' : b.dataset.equipo;
+    renderProducts();
+    e.currentTarget.scrollLeft = x;
+    document.querySelector(`.ph-equipo[data-equipo="${b.dataset.equipo}"]`)?.focus({ preventScroll: true });
+  });
+  document.getElementById('ph-ver-todo')?.addEventListener('click', () => { AppState.verTodo = true; renderProducts(); });
   // Modo de compra
   const btnStock = document.getElementById('btn-stock');
   const btnPreorder = document.getElementById('btn-preorder');
@@ -210678,7 +210759,7 @@ function setupEventListeners() {
   if (btnStock && btnPreorder) {
     btnStock.addEventListener('click', () => {
       AppState.currentMode = 'stock';
-      AppState.currentFilter = 'all';
+      AppState.currentFilter = 'jerseys';
       
       btnStock.style.background = '#000000';
       btnStock.style.color = '#ffffff';
@@ -210690,7 +210771,7 @@ function setupEventListeners() {
       
       if (filtersStock) {
         filtersStock.style.display = 'flex';
-        document.querySelectorAll('#filters-stock .filter-pill').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        document.querySelectorAll('#filters-stock .filter-pill').forEach(b => b.classList.toggle('active', b.dataset.filter === 'jerseys'));
       }
       if (filtersPreorder) filtersPreorder.style.display = 'none';
       if (bannerPreorder) bannerPreorder.style.display = 'none';
@@ -211660,6 +211741,7 @@ function folderSlug(text) {
 
 function getCurrentFolder() {
   if (!AppState.currentFilter || AppState.currentFilter === 'all') return null;
+  if (AppState.inicio && AppState.currentMode === 'stock' && AppState.currentFilter === 'jerseys') return null;
   if (AppState.searchQuery && AppState.searchQuery.trim()) return null;
   if (!FOLDER_PILLS[AppState.currentMode]) return null;
   return { mode: AppState.currentMode, filter: AppState.currentFilter };
@@ -212438,7 +212520,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.resetView = function() {
   AppState.currentMode = 'stock';
-  AppState.currentFilter = 'all';
+  AppState.currentFilter = 'jerseys';
   AppState.searchQuery = '';
   const searchInput = document.getElementById('search-input');
   if (searchInput) searchInput.value = '';

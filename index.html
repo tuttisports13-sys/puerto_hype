@@ -3020,7 +3020,8 @@ h1, h2, h3, h4, .font-heading {
 </style>
   <link rel="stylesheet" href="css/hype-intro.css?v=1">
   <link rel="stylesheet" href="css/hype-slider.css?v=7">
-  <link rel="stylesheet" href="css/checkout.css?v=6">
+  <link rel="stylesheet" href="css/checkout.css?v=7">
+<link rel="stylesheet" href="css/portada.css?v=1">
 </head>
 <body>
 
@@ -3165,13 +3166,13 @@ h1, h2, h3, h4, .font-heading {
     <!-- Ticker de Anuncios Superior - Monocromático de Alto Impacto -->
     <div class="ticker-bar">
       <div class="ticker-track">
-        <span class="ticker-item"><span class="dot"></span> LOTES PARA REVENDER Y EMPRENDER - GANA HASTA 100% DE MARGEN</span>
-        <span class="ticker-item"><span class="dot"></span> ENVÍO A TODO MÉXICO</span>
-        <span class="ticker-item"><span class="dot"></span> PRECIOS DIRECTOS DE FÁBRICA Y STOCK GARANTIZADO</span>
+        <span class="ticker-item"><span class="dot"></span> JERSEYS EN STOCK, ENVÍO A TODO MÉXICO</span>
+        <span class="ticker-item"><span class="dot"></span> ENTREGA PERSONAL GRATIS EN VERACRUZ Y BOCA DEL RÍO</span>
+        <span class="ticker-item"><span class="dot"></span> PAGA CON TARJETA, OXXO O SPEI</span>
         <!-- Repetición para ciclo infinito -->
-        <span class="ticker-item"><span class="dot"></span> LOTES PARA REVENDER Y EMPRENDER - GANA HASTA 100% DE MARGEN</span>
-        <span class="ticker-item"><span class="dot"></span> ENVÍO A TODO MÉXICO</span>
-        <span class="ticker-item"><span class="dot"></span> PRECIOS DIRECTOS DE FÁBRICA Y STOCK GARANTIZADO</span>
+        <span class="ticker-item"><span class="dot"></span> JERSEYS EN STOCK, ENVÍO A TODO MÉXICO</span>
+        <span class="ticker-item"><span class="dot"></span> ENTREGA PERSONAL GRATIS EN VERACRUZ Y BOCA DEL RÍO</span>
+        <span class="ticker-item"><span class="dot"></span> PAGA CON TARJETA, OXXO O SPEI</span>
       </div>
     </div>
 
@@ -3212,7 +3213,7 @@ h1, h2, h3, h4, .font-heading {
 
       <!-- Barra de Búsqueda -->
       <div class="search-container">
-        <input type="text" id="search-input" class="search-input" placeholder="Buscar tenis, sudaderas, combos...">
+        <input type="text" id="search-input" class="search-input" placeholder="Busca tu jersey: Chivas, Madrid...">
         <button id="search-btn" class="search-btn" title="Buscar">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="11" cy="11" r="8"></circle>
@@ -3226,239 +3227,52 @@ h1, h2, h3, h4, .font-heading {
 <!-- Navegación Secundaria (Estilo Streetwear de Referencia) -->
 <nav class="secondary-nav">
   <ul class="nav-links">
-    <li><a href="#productos" class="active" onclick="goToTopCategory('MAYOREO'); return false;">LOTES MAYOREO</a></li>
-    <li><a href="#productos" onclick="showCategory('preorder-sports', 'all')">JERSEYS</a></li>
-    <li><a href="#modo-compra" onclick="showCategory('preorder', 'all')">PAQUETES EMPRENDEDOR</a></li>
+    <li><a href="#productos" class="active" onclick="showCategory('stock', 'jerseys'); return false;">JERSEYS</a></li>
     <li><a href="#testimonios">RESEÑAS</a></li>
     <li><a href="#" onclick="showCategory('preorder-sports', 'liga_mx')">LIGA MX</a></li>
     <li><a href="#" onclick="showCategory('preorder-sports', 'premier')">PREMIER</a></li>
     <li><a href="#" onclick="showCategory('preorder-sports', 'laliga')">LA LIGA</a></li>
     <li><a href="#" onclick="showCategory('preorder-sports', 'retro')">RETRO</a></li>
     <li><a href="#" onclick="showCategory('preorder-sports', 'ninos')">NIÑO</a></li>
+    <li><a href="#productos" onclick="goToTopCategory('MAYOREO'); return false;">MAYOREO</a></li>
+    <li><a href="#modo-compra" onclick="showCategory('preorder', 'all')">POR PEDIDO</a></li>
   </ul>
 </nav>
 
     </header>
 
-    <!-- Hero Section Principal -->
-    <!-- Hero Section Principal (Estilo de Referencia) -->
-    <!-- Panel principal: slides que se deslizan solos (js/hype-slider.js) -->
-    <div class="hero-slider">
-      <div class="hero-track">
-      <!-- Envío gratis desde 2 piezas / 1 pieza $99 (las reglas viven en api/checkout.js) -->
-      <section class="hero-slide slide-envio">
-        <a href="#productos" class="envio-slide-link" aria-label="Envío gratis a todo México en la compra de 2 piezas o más. 1 pieza: envío por 99 pesos. Ver productos">
-          <picture>
-            <source media="(max-width: 600px)" srcset="images/promo/envio-gratis-cel.jpg">
-            <img src="images/promo/envio-gratis.jpg" alt="Envío gratis a todo México en la compra de 2 jerseys o más. 1 jersey: envío por solo $99" width="2000" height="732" fetchpriority="high">
-          </picture>
-        </a>
-      </section>
-      <section class="hero-section hero-slide">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <div class="badge-flag">
-            <span>🇲🇽 STOCK MAYOREO DISPONIBLE PARA ENVÍO INMEDIATO</span>
-          </div>
-          <h1 class="hero-title">
-            LOS MEJORES LOTES<br>
-            PARA REVENDER<br>
-            Y GENERAR GANANCIAS
-          </h1>
-          <p class="hero-subtitle">
-            Lotes de jerseys premium de fútbol al mejor precio de mayoreo y entrega garantizada a todo México.
-          </p>
-          <div class="hero-buttons">
-            <a href="#productos" onclick="goToTopCategory('MAYOREO'); return false;" class="btn btn-primary">
-              VER LOTES MAYOREO
-            </a>
-            <a href="https://wa.me/522291018739?text=Hola,%20quiero%20hacer%20un%20pedido%20de%20lotes%20en%20Puerto%20Hype" target="_blank" rel="noopener" class="btn btn-secondary">
-              <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              </svg>
-              PEDIR POR WHATSAPP
-            </a>
-          </div>
+    <!-- Portada: jerseys para quien compra una pieza. El precio lo pone solo pintarPortada() en js/app.js -->
+    <section class="ph-portada">
+      <div class="ph-portada-in">
+        <div class="ph-portada-txt">
+          <span class="ph-portada-tag">JERSEYS EN STOCK</span>
+          <h1>JERSEYS DESDE <span class="ph-precio" id="ph-precio">$450</span> <s id="ph-antes" aria-label="antes 650 pesos">$650</s></h1>
+          <p>Elige tu equipo y tu talla. Entrega personal gratis en Veracruz y Boca del Río, y envío a todo México.</p>
+          <a href="#productos" class="btn ph-portada-btn">VER JERSEYS</a>
         </div>
-      </section>
-
-        <!-- Promo de temporada: se quita sola a partir de data-hasta (js/hype-slider.js) -->
-        <section class="hero-slide slide-promo" data-hasta="2026-11-16">
-          <div class="promo-inner">
-            <div class="promo-texto">
-              <span class="nojersey-tag">🎄 PROMO DE TEMPORADA · JERSEYS DE FUTBOL</span>
-              <h2 class="nojersey-titulo">JERSEYS A<br><span class="promo-precio">$500</span> <s class="promo-antes" aria-label="antes 650 pesos">$650</s><span class="promo-ahorro">AHORRAS $150</span></h2>
-              <p class="nojersey-sub">Versión jugador, sin nombre ni número. Solo del 21 de octubre al 15 de noviembre. ¿La quieres personalizada? $650 + $50.</p>
-              <a href="https://wa.me/522291018739?text=Hola%2C%20quiero%20una%20jersey%20de%20la%20promo%20de%20%24500" target="_blank" rel="noopener" class="btn btn-wa-foto">
-                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>
-                PEDIR LA MÍA<span class="nojersey-solo-desk">&nbsp;POR WHATSAPP</span>
-              </a>
-            </div>
-            <div class="promo-jerseys" aria-hidden="true">
-              <img class="promo-j promo-j1" src="images/promo/madrid-tercera.webp" alt="">
-              <img class="promo-j promo-j3" src="images/promo/chivas-local.webp" alt="">
-              <img class="promo-j promo-j2" src="images/promo/barca-visita.webp" alt="">
-            </div>
-          </div>
-        </section>
-
-        <section class="hero-slide slide-nojersey">
-          <div class="nojersey-inner">
-            <div class="nojersey-hypey" aria-hidden="true">
-              <div class="nojersey-preguntas"><span>?</span><span>?</span><span>?</span></div>
-              <svg viewBox="0 0 200 222" fill="#fffaf0" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M88 164 L86 206" fill="none" stroke-width="17"/><path d="M88 164 L86 206" fill="none" stroke="#fffaf0" stroke-width="10"/>
-                <path d="M112 164 L114 206" fill="none" stroke-width="17"/><path d="M112 164 L114 206" fill="none" stroke="#fffaf0" stroke-width="10"/>
-                <path d="M64 206 Q64 196 80 196 L92 196 Q98 204 98 216 L64 216 Z"/><path d="M64 211 L98 211" stroke-width="3"/>
-                <path d="M102 216 Q102 204 108 196 L120 196 Q136 196 136 206 L136 216 Z"/><path d="M102 211 L136 211" stroke-width="3"/>
-                <path d="M100 18 L162 140 L38 140 Z"/>
-                <path d="M100 2 L100 140" fill="none"/>
-                <path d="M100 3 L76 11 L100 19 Z"/>
-                <path d="M26 140 L174 140 L158 166 L42 166 Z"/>
-                <path d="M34 150 L166 150" stroke-width="3"/>
-                <ellipse cx="86" cy="92" rx="11" ry="16"/>
-                <ellipse cx="113" cy="92" rx="11" ry="16"/>
-                <ellipse cx="90" cy="86" rx="6" ry="9" fill="#141414" stroke="none"/>
-                <ellipse cx="117" cy="86" rx="6" ry="9" fill="#141414" stroke="none"/>
-                <circle cx="92" cy="82" r="2.2" stroke="none"/><circle cx="119" cy="82" r="2.2" stroke="none"/>
-                <path d="M88 122 Q100 116 114 124" fill="none" stroke-width="4"/>
-                <path d="M50 122 Q30 130 36 150 Q42 156 52 150" fill="none" stroke-width="15"/><path d="M50 122 Q30 130 36 150 Q42 156 52 150" fill="none" stroke="#fffaf0" stroke-width="8"/>
-                <circle cx="54" cy="148" r="10"/>
-                <path d="M150 122 Q168 140 142 140" fill="none" stroke-width="15"/><path d="M150 122 Q168 140 142 140" fill="none" stroke="#fffaf0" stroke-width="8"/>
-                <circle cx="132" cy="132" r="11"/>
-                <path d="M126 124 Q120 120 118 126" fill="none" stroke-width="7"/><path d="M126 124 Q120 120 118 126" fill="none" stroke="#fffaf0" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="nojersey-texto">
-              <span class="nojersey-tag">⚓ TE LO CONSEGUIMOS</span>
-              <h2 class="nojersey-titulo">¿NO ENCUENTRAS<br>TU JERSEY?</h2>
-              <p class="nojersey-sub">Mándanos una foto o el nombre del jersey que buscas y Hypey se pone a buscarlo. Te decimos precio y tiempo de entrega.</p>
-              <a href="https://wa.me/522291018739?text=Hola%2C%20no%20encuentro%20un%20jersey%20en%20la%20web.%20Les%20mando%20foto%3A" target="_blank" rel="noopener" class="btn btn-wa-foto">
-                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>
-                MANDAR FOTO<span class="nojersey-solo-desk">&nbsp;POR WHATSAPP</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-    <script src="js/hype-slider.js?v=3"></script>
-
-    <!-- Propuestas de Valor (4 Tarjetas 2x2) -->
-    <section class="props-section">
-      <div class="prop-card">
-        <div class="prop-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
+        <div class="promo-jerseys" aria-hidden="true">
+          <img class="promo-j promo-j1" src="images/promo/madrid-tercera.webp" alt="">
+          <img class="promo-j promo-j3" src="images/promo/chivas-local.webp" alt="">
+          <img class="promo-j promo-j2" src="images/promo/barca-visita.webp" alt="">
         </div>
-        <h4 class="prop-title">Compra sin Mínimos</h4>
-        <p class="prop-desc">Pide desde una sola pieza para ti o surte tus modelos favoritos.</p>
-      </div>
-
-      <div class="prop-card">
-        <div class="prop-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="1" y="3" width="15" height="13"></rect>
-            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-            <circle cx="5.5" cy="18.5" r="2.5"></circle>
-            <circle cx="18.5" cy="18.5" r="2.5"></circle>
-          </svg>
-        </div>
-        <h4 class="prop-title">Envíos a Todo México</h4>
-        <p class="prop-desc">Entregas seguras por FedEx, DHL y Estafeta con rastreo.</p>
-      </div>
-
-      <div class="prop-card">
-        <div class="prop-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="12" y1="1" x2="12" y2="23"></line>
-            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-          </svg>
-        </div>
-        <h4 class="prop-title">Mejor Margen</h4>
-        <p class="prop-desc">Precios de fábrica para duplicar o triplicar tu inversión.</p>
-      </div>
-
-      <div class="prop-card">
-        <div class="prop-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-        </div>
-        <h4 class="prop-title">Garantía de Calidad</h4>
-        <p class="prop-desc">Prendas y calzado con revisión pieza por pieza antes de enviar.</p>
       </div>
     </section>
-
-    <!-- Categorías Top -->
-    <section class="section" id="categorias">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">EXPLORA NUESTRO CATÁLOGO</span>
-          <h2 class="section-title">CATEGORÍAS TOP</h2>
-        </div>
-        <a href="#productos" class="section-link">Ver todo &gt;</a>
-      </div>
-
-      <div class="categories-list">
-        <!-- Cat 1: LIGA MX -->
-        <a href="#modo-compra" class="category-card" onclick="goToTopCategory('LIGA MX'); return false;">
-          <div class="category-bg" style="background-image: url('images/stock/liga_mx_cover.png');"></div>
-          <div class="category-overlay"></div>
-          <div class="category-info">
-            <h3 class="category-name">LIGA MX</h3>
-            <span class="category-sub">Jerseys oficiales, retro y de temporada</span>
-          </div>
-          <span class="category-btn">VER MÁS &gt;</span>
-        </a>
-
-        <!-- Cat 3: ON CLOUD -->
-        <a href="#modo-compra" class="category-card" onclick="goToTopCategory('ON CLOUD'); return false;">
-          <div class="category-bg" style="background-image: url('https://chunchimayorista.com/wp-content/uploads/2026/10/ON总1/1/1.jpg');"></div>
-          <div class="category-overlay"></div>
-          <div class="category-info">
-            <h3 class="category-name">ON CLOUD</h3>
-            <span class="category-sub">Tenis deportivos y running de máxima comodidad</span>
-          </div>
-          <span class="category-btn">VER MÁS &gt;</span>
-        </a>
-
-        <!-- Cat 4: BOSS -->
-        <a href="#modo-compra" class="category-card" onclick="goToTopCategory('BOSS'); return false;">
-          <div class="category-bg" style="background-image: url('https://yoo.fozogutruong.workers.dev/img?url=https%3A%2F%2Fphoto.yupoo.com%2Fsrzhao8888%2F181e79ab5f%2Fsmall.jpg');"></div>
-          <div class="category-overlay"></div>
-          <div class="category-info">
-            <h3 class="category-name">BOSS</h3>
-            <span class="category-sub">Playeras, polos y estilo casual premium</span>
-          </div>
-          <span class="category-btn">VER MÁS &gt;</span>
-        </a>
-
-        <!-- Cat 5: MAYOREO -->
-        <a href="javascript:void(0)" class="category-card" onclick="goToTopCategory('MAYOREO'); return false;">
-          <div class="category-bg" style="background-image: url('images/paquete_10_jerseys.jpg');"></div>
-          <div class="category-overlay"></div>
-          <div class="category-info">
-            <h3 class="category-name">MAYOREO</h3>
-            <span class="category-sub">Jerseys, playeras y gorras por mayoreo</span>
-          </div>
-          <span class="category-btn">VER LOTES &gt;</span>
-        </a>
-      </div>
-    </section>
+    <ul class="ph-datos">
+      <li><b>Envío gratis</b> desde 2 piezas</li>
+      <li><b>Tarjeta, OXXO o SPEI</b> pago seguro</li>
+      <li><b>Compra 1 pieza</b> sin mínimo</li>
+    </ul>
 
     <!-- Selector de Modo de Compra -->
 <section class="section" id="modo-compra">
   <div class="mode-switcher" style="display: flex; gap: 10px; margin-bottom: 20px;">
-    <button id="btn-stock" class="btn" style="flex: 1; padding: 12px; font-size: 0.8rem; border: 2px solid var(--neon-lime); color: var(--text-dark); background: var(--neon-lime); font-weight: 700;">
+    <button id="btn-stock" class="btn" style="flex: 1; padding: 12px; font-size: 0.8rem; border: 2px solid #000; color: #fff; background: #000; font-weight: 700;">
       ⚡ EN STOCK (Envío Hoy)
     </button>
-    <button id="btn-preorder" class="btn" style="flex: 1; padding: 12px; font-size: 0.8rem; background: #12141a; border: 2px solid var(--bg-card-border); color: var(--text-secondary);">
+    <button id="btn-preorder" class="btn" style="flex: 1; padding: 12px; font-size: 0.8rem; border: 2px solid var(--border-subtle);">
       📦 POR PEDIDO (15-20 Días)
     </button>
-    <button id="btn-preorder-sports" class="btn" style="flex: 1; padding: 12px; font-size: 0.8rem; background: #12141a; border: 2px solid var(--bg-card-border); color: var(--text-secondary);">
+    <button id="btn-preorder-sports" class="btn" style="flex: 1; padding: 12px; font-size: 0.8rem; border: 2px solid var(--border-subtle);">
       📦 DEPORTES ⚽️🏀⚾️🏎️🏈
     </button>
 
@@ -3469,8 +3283,8 @@ h1, h2, h3, h4, .font-heading {
 <section class="section" id="productos">
   <div class="section-header" id="productos-header">
     <div>
-      <span class="section-tag" id="section-tag-dynamic">🔥 DIRECTO DE FÁBRICA</span>
-      <h2 class="section-title" id="section-title-dynamic">LOTES MAYOREO DESTACADOS</h2>
+      <span class="section-tag" id="section-tag-dynamic">EN STOCK EN VERACRUZ</span>
+      <h2 class="section-title" id="section-title-dynamic">JERSEYS LISTOS PARA ENVIAR</h2>
     </div>
     <div class="section-badge-pill">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
@@ -3496,12 +3310,14 @@ h1, h2, h3, h4, .font-heading {
 
   <!-- Filtros de categoría para Stock -->
   <div id="filters-stock" class="filter-tabs" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 25px; flex-wrap: wrap;">
-    <button class="filter-btn filter-pill" data-filter="jerseys">⚽ JERSEYS</button>
-    <button class="filter-btn filter-pill active" data-filter="all">TODOS</button>
+    <button class="filter-btn filter-pill active" data-filter="jerseys">⚽ JERSEYS</button>
+    <button class="filter-btn filter-pill" data-filter="all">TODOS</button>
     <button class="filter-btn filter-pill" data-filter="mayoreo" style="font-weight: 800; border: 1.5px solid #000000;">📦 LOTES MAYOREO</button>
     <button class="filter-btn filter-pill" data-filter="calzado">👟 CALZADO</button>
     <button class="filter-btn filter-pill" data-filter="outlet">🏷️ OUTLET / PIEZAS ÚNICAS</button>
   </div>
+
+  <div id="ph-equipos" class="ph-equipos" role="group" aria-label="Elige tu equipo" hidden></div>
 
   <!-- Filtros de marcas para Pre-orden (oculto por defecto) -->
   <div id="filters-preorder" class="filter-tabs" style="display: none;">
@@ -3584,10 +3400,202 @@ h1, h2, h3, h4, .font-heading {
   <div id="products-grid" class="products-grid">
     <!-- Renderizado dinámico vía app.js -->
   </div>
+  <button type="button" id="ph-ver-todo" class="btn ph-ver-todo" hidden></button>
 </section>
 
 
-    <!-- Cómo Comprar Mayoreo (Paso a Paso en 4 Etapas) -->
+    
+    <!-- Panel principal: slides que se deslizan solos (js/hype-slider.js) -->
+    <div class="hero-slider">
+      <div class="hero-track">
+      <!-- Envío gratis desde 2 piezas / 1 pieza $99 (las reglas viven en api/checkout.js) -->
+      <section class="hero-slide slide-envio">
+        <a href="#productos" class="envio-slide-link" aria-label="Envío gratis a todo México en la compra de 2 piezas o más. 1 pieza: envío por 99 pesos. Ver productos">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images/promo/envio-gratis-cel.jpg">
+            <img src="images/promo/envio-gratis.jpg" alt="Envío gratis a todo México en la compra de 2 jerseys o más. 1 jersey: envío por solo $99" width="2000" height="732" fetchpriority="high">
+          </picture>
+        </a>
+      </section>
+        <section class="hero-slide slide-nojersey">
+          <div class="nojersey-inner">
+            <div class="nojersey-hypey" aria-hidden="true">
+              <div class="nojersey-preguntas"><span>?</span><span>?</span><span>?</span></div>
+              <svg viewBox="0 0 200 222" fill="#fffaf0" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M88 164 L86 206" fill="none" stroke-width="17"/><path d="M88 164 L86 206" fill="none" stroke="#fffaf0" stroke-width="10"/>
+                <path d="M112 164 L114 206" fill="none" stroke-width="17"/><path d="M112 164 L114 206" fill="none" stroke="#fffaf0" stroke-width="10"/>
+                <path d="M64 206 Q64 196 80 196 L92 196 Q98 204 98 216 L64 216 Z"/><path d="M64 211 L98 211" stroke-width="3"/>
+                <path d="M102 216 Q102 204 108 196 L120 196 Q136 196 136 206 L136 216 Z"/><path d="M102 211 L136 211" stroke-width="3"/>
+                <path d="M100 18 L162 140 L38 140 Z"/>
+                <path d="M100 2 L100 140" fill="none"/>
+                <path d="M100 3 L76 11 L100 19 Z"/>
+                <path d="M26 140 L174 140 L158 166 L42 166 Z"/>
+                <path d="M34 150 L166 150" stroke-width="3"/>
+                <ellipse cx="86" cy="92" rx="11" ry="16"/>
+                <ellipse cx="113" cy="92" rx="11" ry="16"/>
+                <ellipse cx="90" cy="86" rx="6" ry="9" fill="#141414" stroke="none"/>
+                <ellipse cx="117" cy="86" rx="6" ry="9" fill="#141414" stroke="none"/>
+                <circle cx="92" cy="82" r="2.2" stroke="none"/><circle cx="119" cy="82" r="2.2" stroke="none"/>
+                <path d="M88 122 Q100 116 114 124" fill="none" stroke-width="4"/>
+                <path d="M50 122 Q30 130 36 150 Q42 156 52 150" fill="none" stroke-width="15"/><path d="M50 122 Q30 130 36 150 Q42 156 52 150" fill="none" stroke="#fffaf0" stroke-width="8"/>
+                <circle cx="54" cy="148" r="10"/>
+                <path d="M150 122 Q168 140 142 140" fill="none" stroke-width="15"/><path d="M150 122 Q168 140 142 140" fill="none" stroke="#fffaf0" stroke-width="8"/>
+                <circle cx="132" cy="132" r="11"/>
+                <path d="M126 124 Q120 120 118 126" fill="none" stroke-width="7"/><path d="M126 124 Q120 120 118 126" fill="none" stroke="#fffaf0" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="nojersey-texto">
+              <span class="nojersey-tag">⚓ TE LO CONSEGUIMOS</span>
+              <h2 class="nojersey-titulo">¿NO ENCUENTRAS<br>TU JERSEY?</h2>
+              <p class="nojersey-sub">Mándanos una foto o el nombre del jersey que buscas y Hypey se pone a buscarlo. Te decimos precio y tiempo de entrega.</p>
+              <a href="https://wa.me/522291018739?text=Hola%2C%20no%20encuentro%20un%20jersey%20en%20la%20web.%20Les%20mando%20foto%3A" target="_blank" rel="noopener" class="btn btn-wa-foto">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>
+                MANDAR FOTO<span class="nojersey-solo-desk">&nbsp;POR WHATSAPP</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="js/hype-slider.js?v=3"></script>
+
+
+    <!-- Mayoreo: sus textos se editan desde el admin -->
+      <section class="hero-section" id="mayoreo">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="badge-flag">
+            <span>🇲🇽 STOCK MAYOREO DISPONIBLE PARA ENVÍO INMEDIATO</span>
+          </div>
+          <h2 class="hero-title">
+            LOS MEJORES LOTES<br>
+            PARA REVENDER<br>
+            Y GENERAR GANANCIAS
+          </h2>
+          <p class="hero-subtitle">
+            Lotes de jerseys premium de fútbol al mejor precio de mayoreo y entrega garantizada a todo México.
+          </p>
+          <div class="hero-buttons">
+            <a href="#productos" onclick="goToTopCategory('MAYOREO'); return false;" class="btn btn-primary">
+              VER LOTES MAYOREO
+            </a>
+            <a href="https://wa.me/522291018739?text=Hola,%20quiero%20hacer%20un%20pedido%20de%20lotes%20en%20Puerto%20Hype" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              PEDIR POR WHATSAPP
+            </a>
+          </div>
+        </div>
+      </section>
+
+
+    <!-- Categorías Top -->
+    <section class="section" id="categorias">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">EXPLORA NUESTRO CATÁLOGO</span>
+          <h2 class="section-title">CATEGORÍAS TOP</h2>
+        </div>
+        <a href="#productos" class="section-link">Ver todo &gt;</a>
+      </div>
+
+      <div class="categories-list">
+        <!-- Cat 1: LIGA MX -->
+        <a href="#modo-compra" class="category-card" onclick="goToTopCategory('LIGA MX'); return false;">
+          <div class="category-bg" style="background-image: url('images/stock/liga_mx_cover.png');"></div>
+          <div class="category-overlay"></div>
+          <div class="category-info">
+            <h3 class="category-name">LIGA MX</h3>
+            <span class="category-sub">Jerseys oficiales, retro y de temporada</span>
+          </div>
+          <span class="category-btn">VER MÁS &gt;</span>
+        </a>
+
+        <!-- Cat 3: ON CLOUD -->
+        <a href="#modo-compra" class="category-card" onclick="goToTopCategory('ON CLOUD'); return false;">
+          <div class="category-bg" style="background-image: url('https://chunchimayorista.com/wp-content/uploads/2026/10/ON总1/1/1.jpg');"></div>
+          <div class="category-overlay"></div>
+          <div class="category-info">
+            <h3 class="category-name">ON CLOUD</h3>
+            <span class="category-sub">Tenis deportivos y running de máxima comodidad</span>
+          </div>
+          <span class="category-btn">VER MÁS &gt;</span>
+        </a>
+
+        <!-- Cat 4: BOSS -->
+        <a href="#modo-compra" class="category-card" onclick="goToTopCategory('BOSS'); return false;">
+          <div class="category-bg" style="background-image: url('https://yoo.fozogutruong.workers.dev/img?url=https%3A%2F%2Fphoto.yupoo.com%2Fsrzhao8888%2F181e79ab5f%2Fsmall.jpg');"></div>
+          <div class="category-overlay"></div>
+          <div class="category-info">
+            <h3 class="category-name">BOSS</h3>
+            <span class="category-sub">Playeras, polos y estilo casual premium</span>
+          </div>
+          <span class="category-btn">VER MÁS &gt;</span>
+        </a>
+
+        <!-- Cat 5: MAYOREO -->
+        <a href="javascript:void(0)" class="category-card" onclick="goToTopCategory('MAYOREO'); return false;">
+          <div class="category-bg" style="background-image: url('images/paquete_10_jerseys.jpg');"></div>
+          <div class="category-overlay"></div>
+          <div class="category-info">
+            <h3 class="category-name">MAYOREO</h3>
+            <span class="category-sub">Jerseys, playeras y gorras por mayoreo</span>
+          </div>
+          <span class="category-btn">VER LOTES &gt;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Propuestas de Valor (4 Tarjetas 2x2) -->
+    <section class="props-section">
+      <div class="prop-card">
+        <div class="prop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h4 class="prop-title">Compra sin Mínimos</h4>
+        <p class="prop-desc">Pide desde una sola pieza para ti o surte tus modelos favoritos.</p>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <h4 class="prop-title">Envíos a Todo México</h4>
+        <p class="prop-desc">Entregas seguras por FedEx, DHL y Estafeta con rastreo.</p>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <h4 class="prop-title">Mejor Margen</h4>
+        <p class="prop-desc">Precios de fábrica para duplicar o triplicar tu inversión.</p>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h4 class="prop-title">Garantía de Calidad</h4>
+        <p class="prop-desc">Prendas y calzado con revisión pieza por pieza antes de enviar.</p>
+      </div>
+    </section>
+
+<!-- Cómo Comprar Mayoreo (Paso a Paso en 4 Etapas) -->
     <section class="section steps-section" id="como-comprar">
       <div class="section-header" style="margin-bottom: 20px;">
         <div>
@@ -4236,7 +4244,7 @@ h1, h2, h3, h4, .font-heading {
       <p id="ck-promo" class="ck-promo" hidden>🚚 <b>Envío GRATIS</b> desde 2 piezas · 1 pieza: $99<br>🤝 En <b>Veracruz y Boca del Río</b>: entrega personal <b>gratis</b></p>
       <button id="btn-card-checkout" class="btn btn-card-checkout" type="button" hidden>
         <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-        PAGAR CON TARJETA
+        <span class="ck-doble">PAGAR EN LÍNEA<small>Tarjeta, OXXO o SPEI</small></span>
       </button>
       <button id="btn-whatsapp-checkout" class="btn btn-primary">
         <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -4390,8 +4398,8 @@ h1, h2, h3, h4, .font-heading {
   </div>
 
 <script src="js/auth.js?v=1797200000"></script>
-<script src="js/app.js?v=1798348800"></script>
-<script src="js/checkout.js?v=11"></script>
+<script src="js/app.js?v=1798490000"></script>
+<script src="js/checkout.js?v=12"></script>
 <script>
   // Textos editables desde el panel de admin (data/site_config.json)
   (async () => {
