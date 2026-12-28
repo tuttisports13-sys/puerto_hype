@@ -1132,7 +1132,9 @@
       "S",
       "M",
       "L",
-      "XL"
+      "XL",
+      "2XL",
+      "3XL"
     ],
     "soldOut": false,
     "hidden": false,
@@ -1405,7 +1407,10 @@
     "sizes": [
       "M",
       "L",
-      "XL"
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
     ],
     "description": "",
     "soldOut": false,
@@ -1494,7 +1499,9 @@
       "S",
       "M",
       "L",
-      "XL"
+      "XL",
+      "2XL",
+      "3XL"
     ],
     "description": "",
     "soldOut": false,
@@ -1523,7 +1530,9 @@
       "S",
       "M",
       "L",
-      "XL"
+      "XL",
+      "2XL",
+      "4XL"
     ],
     "promo": {
       "price": 550,
