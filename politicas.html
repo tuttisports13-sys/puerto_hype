@@ -119,7 +119,7 @@
       <li><strong>Chat con Hypey:</strong> lo que escribes en el chat lo contesta una inteligencia artificial de <strong>Google</strong>. No pongas ahí datos personales ni de pago.</li>
       <li><strong>Medición y anuncios:</strong> usamos el <strong>Pixel de Meta</strong> (Facebook e Instagram). Con cookies, Meta recibe datos de tu navegador y de lo que haces en la tienda: páginas y productos que ves, carrito, compras y si nos escribes por WhatsApp. Sirve para medir la tienda y mostrarte anuncios. No le enviamos tu nombre, teléfono, correo ni dirección.</li>
     </ul>
-    <p><strong>¿No quieres que te midamos?</strong> <a href="index.html?medir=0">Toca aquí para apagar el Pixel en este navegador</a>. También puedes cambiar tus preferencias de anuncios en tu cuenta de Facebook o Instagram.</p>
+    <p><strong>¿No quieres que te midamos?</strong> <a href="index.html?medir=0" id="no-medir">Toca aquí para apagar el Pixel en este navegador</a>. También puedes cambiar tus preferencias de anuncios en tu cuenta de Facebook o Instagram.</p>
     <p>No vendemos tus datos. Para ver, corregir o borrar tus datos, o pedir que dejemos de usarlos, <a href="https://wa.me/522291018739?text=Hola,%20tengo%20una%20duda%20sobre%20mis%20datos%20personales" target="_blank" rel="noopener">escríbenos por WhatsApp</a>. Si este aviso cambia, lo publicaremos en esta página.</p>
   </section>
 
@@ -133,5 +133,16 @@
 
   <p class="updated">Última actualización: 28 de diciembre de 2026</p>
 </main>
+<script>
+  // Apaga el Pixel aquí mismo; si el navegador no deja guardar, el enlace normal sigue funcionando
+  document.getElementById('no-medir').addEventListener('click', function (e) {
+    try { localStorage.setItem('ph_no_medir', '1'); } catch (err) { return; }
+    e.preventDefault();
+    var ok = document.createElement('strong');
+    ok.setAttribute('role', 'status');
+    ok.textContent = '✅ Listo, ya no te medimos en este navegador';
+    this.replaceWith(ok);
+  });
+</script>
 </body>
 </html>
