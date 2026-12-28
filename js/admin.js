@@ -685,7 +685,7 @@
       list.innerHTML = usuarios.map((u) => `
         <div class="card" style="margin-bottom: 12px;" data-user="${esc(u.id)}" data-name="${esc(u.username)}">
           <b>${esc(u.nombre)}</b> · @${esc(u.username)}
-          <p class="muted small">${esc(u.email)} · desde el ${new Date(u.createdAt).toLocaleDateString('es-MX')} · ${u.compras} compra${u.compras === 1 ? '' : 's'} en línea</p>
+          <p class="muted small">${esc(u.email)} · desde el ${new Date(u.createdAt).toLocaleDateString('es-MX')} · ${u.compras} compra${u.compras === 1 ? '' : 's'} en línea · ${u.promos ? '📩 Sí quiere promociones' : 'No pidió promociones'}</p>
           <button type="button" class="btn btn-secondary btn-sm" data-uact="admin-clave">CONTRASEÑA NUEVA</button>
           <button type="button" class="btn btn-ghost btn-sm" data-uact="admin-borrar" style="margin-top: 6px;">BORRAR</button>
           <p class="user-out" role="status"></p>

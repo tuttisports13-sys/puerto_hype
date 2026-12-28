@@ -212433,6 +212433,16 @@ async function loadReviews() {
 }
 
 function openReviewModal() {
+  // La reseña se deja con cuenta: si no hay sesión, primero se registra y luego se abre sola
+  const cliente = window.UserManager && UserManager.getCurrentUser();
+  if (!cliente) {
+    window.phResenaPendiente = true;
+    openAuthModal('register');
+    showAuthAlert('Crea tu cuenta o inicia sesión para dejar tu reseña', 'success');
+    return;
+  }
+  const nombreResena = document.getElementById('review-name');
+  if (nombreResena && !nombreResena.value) nombreResena.value = (cliente.nombre || cliente.username).slice(0, 40);
   const modal = document.getElementById('review-modal');
   if (!modal) return;
   modal.classList.add('open');
@@ -212492,7 +212502,7 @@ async function submitReview() {
   }
   
   btn.disabled = true;
-  btn.textContent = 'PUBLICANDO...';
+  btn.textContent = 'ENVIANDO...';
   
   try {
     let imageBase64 = "";
@@ -212509,6 +212519,13 @@ async function submitReview() {
       body: JSON.stringify({ name, stars: currentReviewStars, text, imageBase64, website: document.getElementById('review-website').value })
     });
     const result = await res.json().catch(() => ({}));
+    if (res.status === 403) { // la sesión se cerró: entra y su reseña sigue escrita
+      closeReviewModal();
+      window.phResenaPendiente = true;
+      openAuthModal('login');
+      showAuthAlert(result.error, 'error');
+      return;
+    }
     if (!res.ok) throw new Error(result.error || 'Error en el servidor');
     
     showToast('¡Gracias! Tu reseña se publicará en cuanto la revisemos.');
@@ -212526,7 +212543,7 @@ async function submitReview() {
     showToast(e.message && e.message !== 'Error en el servidor' ? e.message : 'Hubo un error al publicar la reseña.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'PUBLICAR RESEÑA';
+    btn.textContent = 'ENVIAR RESEÑA';
   }
 }
 

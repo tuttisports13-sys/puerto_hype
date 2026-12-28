@@ -54,7 +54,7 @@ async function change(mutate, message) {
   return out;
 }
 
-export const publicUser = (u) => ({ id: u.id, username: u.username, nombre: u.nombre, email: u.email, createdAt: u.createdAt });
+export const publicUser = (u) => ({ id: u.id, username: u.username, nombre: u.nombre, email: u.email, promos: u.promos === true, createdAt: u.createdAt });
 
 export async function createUser(b) {
   const nombre = text(b.nombre, 60);
@@ -68,7 +68,7 @@ export async function createUser(b) {
     if (list.some((u) => u.username.toLowerCase() === username.toLowerCase())) throw fail(`@${username} ya está ocupado. Elige otro.`);
     if (list.some((u) => u.email === email)) throw fail('Ese correo ya tiene cuenta. Inicia sesión.');
     if (list.length >= MAX_USUARIOS) throw fail('Por ahora no podemos crear más cuentas. Escríbenos por WhatsApp.');
-    const user = { id: `u_${crypto.randomBytes(8).toString('hex')}`, username, nombre, email, pass, v: 1, createdAt: new Date().toISOString() };
+    const user = { id: `u_${crypto.randomBytes(8).toString('hex')}`, username, nombre, email, promos: b.promos === true, pass, v: 1, createdAt: new Date().toISOString() };
     list.unshift(user);
     return user;
   }, 'Cuenta de cliente nueva');

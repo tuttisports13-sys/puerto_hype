@@ -189,12 +189,12 @@ const UserManager = (function() {
 window.UserManager = UserManager;
 
 // UI Handlers & Interactivity
-function handleAccountButtonClick() {
+function handleAccountButtonClick(tab = 'login') {
   const user = UserManager.getCurrentUser();
   if (user) {
     openAccountDrawer();
   } else {
-    openAuthModal('login');
+    openAuthModal(tab);
   }
 }
 
@@ -212,6 +212,12 @@ function closeAuthModal() {
   if (!modal) return;
   modal.classList.remove('open');
   document.body.style.overflow = '';
+}
+
+// Cerró la ventana sin entrar: ya no quería dejar su reseña
+function cancelAuthModal() {
+  window.phResenaPendiente = false;
+  closeAuthModal();
 }
 
 function switchAuthTab(tab) {
@@ -275,7 +281,7 @@ function handleLoginSubmit(event) {
     if (!res.success) return showAuthAlert(res.error, 'error');
     passInput.value = '';
     closeAuthModal();
-    openAccountDrawer();
+    despuesDeEntrar();
     if (typeof showToast === 'function') showToast(`¡Bienvenido de vuelta, @${res.user.username}!`);
   });
 }
@@ -286,11 +292,12 @@ function handleRegisterSubmit(event) {
   return enviarAuth(event.target, async () => {
     const res = await UserManager.registerUser({
       nombre: v('register-name'), username: v('register-username'), email: v('register-email'), password: v('register-password'),
+      promos: document.getElementById('register-promos').checked,
     });
     if (!res.success) return showAuthAlert(res.error, 'error');
     document.getElementById('register-password').value = '';
     closeAuthModal();
-    openAccountDrawer();
+    despuesDeEntrar();
     if (typeof showToast === 'function') showToast(`¡Cuenta creada! Bienvenido, @${res.user.username}`);
   });
 }
@@ -306,6 +313,14 @@ async function handleChangePassword(event) {
   msg.textContent = res.success ? 'Listo, tu contraseña cambió.' : res.error;
   msg.className = 'clave-msg ' + (res.success ? 'ok' : 'mal');
   if (res.success) form.reset();
+}
+
+// Si venía a dejar su reseña, se la abrimos; si no, su cuenta
+function despuesDeEntrar() {
+  if (window.phResenaPendiente && typeof openReviewModal === 'function') {
+    window.phResenaPendiente = false;
+    openReviewModal();
+  } else openAccountDrawer();
 }
 
 function openAccountDrawer() {
@@ -529,5 +544,10 @@ function renderAccountOrders() {
 // Inicializar al cargar
 document.addEventListener('DOMContentLoaded', () => {
   updateUserUI();
-  UserManager.refresh();
+  // Enlaces de historias y anuncios: ?cuenta=1 abre el registro y ?resena=1 la reseña
+  const q = new URLSearchParams(location.search);
+  UserManager.refresh().then(() => {
+    if (q.has('resena') && typeof openReviewModal === 'function') openReviewModal();
+    else if (q.has('cuenta')) handleAccountButtonClick('register');
+  });
 });
