@@ -120,7 +120,7 @@ export function publicView(o) {
     folio: o.folio,
     status: o.status,
     createdAt: o.createdAt,
-    lines: o.lines.map((l) => ({ name: l.name, size: l.size, quantity: l.quantity, total: l.total, customization: l.customization })),
+    lines: o.lines.map((l) => ({ id: l.id, name: l.name, size: l.size, quantity: l.quantity, total: l.total, customization: l.customization })),
     subtotal: o.subtotal,
     shipping: o.shipping ? { carrier: o.shipping.carrier, service: o.shipping.service, total: o.shipping.total, days: o.shipping.days, personal: Boolean(o.shipping.personal) } : null,
     total: o.total,

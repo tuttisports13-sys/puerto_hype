@@ -27,6 +27,24 @@
   })();
   let checkoutActivo = false;
 
+  // Pixel de Meta (js/pixel.js): solo productos y montos, nunca datos del cliente
+  function medir(evento, items, total, id) {
+    try { if (window.phPixel) window.phPixel(evento, window.phPixelItems(items, total), id); } catch (e) { /* medir nunca estorba */ }
+  }
+  // Deja salir el aviso antes de cambiar de página
+  function irAPagar(url, total) {
+    medir('AddPaymentInfo', cart(), total);
+    setTimeout(() => { window.location.href = url; }, 300);
+  }
+  // Una compra se cuenta una sola vez, aunque el cliente vuelva a abrir su pedido
+  function medirCompra(o) {
+    const k = 'ph_compras_medidas';
+    const ya = store.get(k) || [];
+    if (ya.includes(o.folio)) return;
+    store.set(k, [...ya, o.folio].slice(-30));
+    medir('Purchase', o.lines, o.total, o.folio);
+  }
+
   async function api(payload) {
     const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const data = await res.json().catch(() => ({}));
@@ -100,6 +118,7 @@
     const pieces = cart().reduce((s, i) => s + i.quantity, 0);
     const subtotal = cart().reduce((s, i) => s + (i.finalPrice || i.price) * i.quantity, 0);
     state.subtotal = subtotal;
+    medir('InitiateCheckout', cart(), subtotal);
     const modo = d.modo === 'personal' ? 'personal' : 'envio';
     open(`
       <form id="ck-form" class="ck-form" novalidate>
@@ -274,7 +293,7 @@
       try {
         const r = await api({ action: 'pay', entrega: 'personal', items: cartLines(), address: { nombre: v.nombre, telefono: v.telefono, email: v.email }, prueba: testMode() });
         store.set(LAST_KEY, { folio: r.folio, at: Date.now() });
-        window.location.href = r.url;
+        irAPagar(r.url, state.subtotal);
       } catch (ex) {
         alertMsg(ex.message);
         aplicarModo();
@@ -303,7 +322,8 @@
     try {
       const r = await api({ action: 'pay', items: cartLines(), address: v, quoteToken: state.quote.quoteToken, rateId: state.rateId, prueba: testMode() });
       store.set(LAST_KEY, { folio: r.folio, at: Date.now() });
-      window.location.href = r.url;
+      const envio = state.quote.rates.find((x) => x.id === state.rateId) || state.quote.rates[0];
+      irAPagar(r.url, state.quote.subtotal + envio.total);
     } catch (ex) {
       alertMsg(ex.message);
       if (/cotiza/i.test(ex.message)) { state.quote = null; $('#ck-shipping').innerHTML = ''; btn.textContent = 'VER OPCIONES DE ENVÍO'; } else { updatePayButton(); }
@@ -406,6 +426,7 @@
       $('#ck-body').innerHTML = statusView(o);
       const retry = $('#ck-retry');
       if (retry) retry.addEventListener('click', openCheckout);
+      if (['pagado', 'guia_lista', 'enviado'].includes(o.status)) medirCompra(o);
       if (['pagado', 'guia_lista', 'enviado'].includes(o.status) && app() && app().cart.length) {
         app().cart = [];
         if (typeof saveCart === 'function') saveCart();

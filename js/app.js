@@ -211039,6 +211039,7 @@ function addToCart(productId, customization = null, customPriceAdd = 0, selected
 
   saveCart();
   updateCartUI();
+  if (window.phPixel) window.phPixel('AddToCart', window.phPixelItems([{ id: product.id, name: product.name }], String(product.id).startsWith('po-') ? 0 : base + customPriceAdd));
   showToast(`¡${product.name} agregado al carrito!`);
   toggleCart(true); // Abre el carrito automáticamente
 }
@@ -211265,6 +211266,7 @@ function sendOrderViaWhatsApp() {
   message += `¿Tienen disponibilidad en estas tallas para pago y envío hoy mismo? Gracias!`;
 
   const url = `https://wa.me/${AppState.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  if (window.phPixel) window.phPixel('Contact', { ...window.phPixelItems(AppState.cart, summary.total), content_name: 'Pedido por WhatsApp' });
   window.open(url, '_blank');
 
   // Notificar al usuario y limpiar carrito
@@ -211439,6 +211441,7 @@ function openQuickView(productId) {
   
   currentQvProductId = productId;
   setProductUrl(productId);
+  if (window.phPixel) window.phPixel('ViewContent', window.phPixelItems([{ id: product.id, name: product.name }], String(product.id).startsWith('po-') ? 0 : product.price));
   
   const modal = document.getElementById('quickview-modal');
   const title = document.getElementById('qv-title');
