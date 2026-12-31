@@ -19,6 +19,28 @@
     "description": "Producto de prueba para revisar el pago en línea. Elige ENTREGA PERSONAL para que no cobre envío."
   },
   {
+    "id": "stock-1798700000000",
+    "name": "On Cloudtilt Negro/Blanco",
+    "category": "sneakers",
+    "price": 1250,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798700000000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798700000000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798700000000_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798700000000_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798700000000_3.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798700000000_4.jpg"
+    ],
+    "sizes": [
+      "27.5 cm"
+    ],
+    "description": "Tenis On Cloudtilt en negro con suela blanca. Talla 27.5 cm, un solo par.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
     "id": "stock-1797396834000",
     "name": "Jersey Mbappé 10 Real Madrid Local 26/27",
     "category": "sneakers",
@@ -580,7 +602,7 @@
     "id": "stock-1798326000002",
     "name": "América 110 Aniversario Niño (Playera + Short)",
     "category": "sneakers",
-    "price": 650,
+    "price": 550,
     "badge": "NUEVO",
     "badgeType": "badge-hot",
     "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000002_0.jpg",
