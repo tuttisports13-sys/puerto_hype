@@ -212366,23 +212366,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // --- SISTEMA DE RESEÑAS NATIVO ---
-let currentReviewStars = 5;
+let currentReviewStars = 0;
+let resenaProducto = '';
+
+const CALIFICACION = ['Toca las estrellas', 'Muy mala', 'Mala', 'Regular', 'Buena', 'Excelente'];
+// Frases para quien no quiere escribir; cambian según la calificación
+const FRASES_RESENA = {
+  bien: ['Muy buena calidad', 'Llegó rápido', 'La talla me quedó bien', 'Buena atención'],
+  regular: ['Está bien por el precio', 'Tardó en llegar', 'La talla no me quedó como esperaba'],
+  mal: ['La calidad no me gustó', 'Tardó mucho en llegar', 'La talla no me quedó', 'Me faltó atención'],
+};
+
+function ponerEstrellas(n) {
+  currentReviewStars = n;
+  document.querySelectorAll('#review-stars .star').forEach((s) => {
+    s.classList.toggle('on', Number(s.dataset.val) <= n);
+    s.setAttribute('aria-pressed', String(Number(s.dataset.val) === n));
+  });
+  document.getElementById('review-stars-txt').textContent = CALIFICACION[n];
+  const frases = FRASES_RESENA[n === 0 || n >= 4 ? 'bien' : n === 3 ? 'regular' : 'mal'];
+  document.getElementById('review-frases').innerHTML = frases.map((t) => `<button type="button">${t}</button>`).join('');
+}
+
+function errorResena(msg) {
+  const el = document.getElementById('review-error');
+  el.textContent = msg || '';
+  el.hidden = !msg;
+}
+
+function pintarFotoResena() {
+  const file = document.getElementById('review-image').files[0];
+  const ver = document.getElementById('review-foto-ver');
+  if (ver.src) URL.revokeObjectURL(ver.src);
+  if (file) ver.src = URL.createObjectURL(file); else ver.removeAttribute('src');
+  ver.hidden = !file;
+  document.getElementById('review-foto-txt').textContent = file ? 'Foto lista. Toca para cambiarla' : '📷 Agregar foto (opcional)';
+}
 
 function initReviews() {
-  const stars = document.querySelectorAll('#review-stars .star');
-  stars.forEach(star => {
-    star.addEventListener('click', (e) => {
-      currentReviewStars = parseInt(e.target.getAttribute('data-val'));
-      stars.forEach(s => {
-        if (parseInt(s.getAttribute('data-val')) <= currentReviewStars) {
-          s.style.color = '#ffd700'; // filled
-        } else {
-          s.style.color = '#555'; // empty
-        }
-      });
+  if (document.getElementById('review-modal')) {
+    document.getElementById('review-stars').addEventListener('click', (e) => {
+      const star = e.target.closest('.star');
+      if (star) { ponerEstrellas(Number(star.dataset.val)); errorResena(''); }
     });
-  });
-  
+    document.getElementById('review-frases').addEventListener('click', (e) => {
+      if (e.target.tagName !== 'BUTTON') return;
+      const t = document.getElementById('review-text');
+      const frase = e.target.textContent;
+      if (!t.value.includes(frase)) t.value = (t.value.trim() ? `${t.value.trim().replace(/[.]$/, '')}. ${frase}` : frase).slice(0, 600);
+      errorResena('');
+    });
+    document.getElementById('review-image').addEventListener('change', pintarFotoResena);
+    ponerEstrellas(0);
+  }
   loadReviews();
 }
 
@@ -212432,20 +212468,28 @@ async function loadReviews() {
   }
 }
 
-function openReviewModal() {
-  // La reseña se deja con cuenta: si no hay sesión, primero se registra y luego se abre sola
-  const cliente = window.UserManager && UserManager.getCurrentUser();
-  if (!cliente) {
-    window.phResenaPendiente = true;
-    openAuthModal('register');
-    showAuthAlert('Crea tu cuenta o inicia sesión para dejar tu reseña', 'success');
-    return;
-  }
-  const nombreResena = document.getElementById('review-name');
-  if (nombreResena && !nombreResena.value) nombreResena.value = (cliente.nombre || cliente.username).slice(0, 40);
+// Cualquiera puede empezar su reseña; la cuenta se pide hasta el final, al enviarla.
+// opciones: { stars, product }. Sin opciones se queda lo que ya había escrito.
+function openReviewModal(opciones = {}) {
   const modal = document.getElementById('review-modal');
   if (!modal) return;
+  const cliente = window.UserManager && UserManager.getCurrentUser();
+  const nombre = document.getElementById('review-name');
+  if (cliente && !nombre.value) nombre.value = (cliente.nombre || cliente.username).slice(0, 40);
+  if (opciones.stars) ponerEstrellas(opciones.stars);
+  resenaProducto = opciones.product || '';
+  const prod = document.getElementById('review-product');
+  prod.textContent = resenaProducto;
+  prod.hidden = !resenaProducto;
+  errorResena('');
   modal.classList.add('open');
+}
+
+// Desde la ficha de un producto
+function resenaDeFicha() {
+  const product = document.getElementById('qv-title').textContent.trim();
+  closeQuickView();
+  openReviewModal({ product });
 }
 
 function closeReviewModal() {
@@ -212495,12 +212539,16 @@ async function submitReview() {
   const text = document.getElementById('review-text').value.trim();
   const fileInput = document.getElementById('review-image');
   const btn = document.getElementById('btn-submit-review');
-  
-  if (!name || !text) {
-    showToast('Por favor, ingresa tu nombre y opinión.');
-    return;
-  }
-  
+  if (btn.disabled) return;
+
+  if (!currentReviewStars) return errorResena('Toca las estrellas para calificar.');
+  if (text.length < 5) return errorResena('Toca una frase o escribe tu opinión.');
+  if (name.length < 2) return errorResena('Escribe tu nombre.');
+  errorResena('');
+
+  // Sin cuenta: se registra con correo y contraseña, y la reseña se manda sola al terminar
+  if (!UserManager.getCurrentUser()) return pedirCuentaParaResena('register');
+
   btn.disabled = true;
   btn.textContent = 'ENVIANDO...';
   
@@ -212516,14 +212564,11 @@ async function submitReview() {
     const res = await fetch('/api/submit-review', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, stars: currentReviewStars, text, imageBase64, website: document.getElementById('review-website').value })
+      body: JSON.stringify({ name, stars: currentReviewStars, text, imageBase64, product: resenaProducto, website: document.getElementById('review-website').value })
     });
     const result = await res.json().catch(() => ({}));
     if (res.status === 403) { // la sesión se cerró: entra y su reseña sigue escrita
-      closeReviewModal();
-      window.phResenaPendiente = true;
-      openAuthModal('login');
-      showAuthAlert(result.error, 'error');
+      pedirCuentaParaResena('login', result.error);
       return;
     }
     if (!res.ok) throw new Error(result.error || 'Error en el servidor');
@@ -212535,12 +212580,11 @@ async function submitReview() {
     document.getElementById('review-name').value = '';
     document.getElementById('review-text').value = '';
     fileInput.value = '';
-    currentReviewStars = 5;
-    
-    
+    pintarFotoResena();
+    ponerEstrellas(0);
   } catch(e) {
     console.error(e);
-    showToast(e.message && e.message !== 'Error en el servidor' ? e.message : 'Hubo un error al publicar la reseña.');
+    errorResena(e.message && e.message !== 'Error en el servidor' ? e.message : 'No se pudo enviar. Intenta de nuevo.');
   } finally {
     btn.disabled = false;
     btn.textContent = 'ENVIAR RESEÑA';

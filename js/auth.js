@@ -216,8 +216,22 @@ function closeAuthModal() {
 
 // Cerró la ventana sin entrar: ya no quería dejar su reseña
 function cancelAuthModal() {
+  const veniaDeResena = window.phResenaPendiente;
   window.phResenaPendiente = false;
   closeAuthModal();
+  if (veniaDeResena) openReviewModal({ product: resenaProducto }); // lo que escribió sigue ahí
+}
+
+// La reseña ya está escrita: solo faltan correo y contraseña. Nombre y usuario se llenan solos.
+function pedirCuentaParaResena(tab, error) {
+  const nombre = document.getElementById('review-name').value.trim();
+  const base = nombre.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase().slice(0, 8) || 'cliente';
+  document.getElementById('register-name').value = nombre;
+  document.getElementById('register-username').value = `${base}_${Math.floor(1000 + Math.random() * 9000)}`;
+  closeReviewModal();
+  window.phResenaPendiente = true;
+  openAuthModal(tab);
+  if (error) showAuthAlert(error, 'error');
 }
 
 function switchAuthTab(tab) {
@@ -229,6 +243,10 @@ function switchAuthTab(tab) {
   const subtitle = document.querySelector('.auth-modal-subtitle');
 
   clearAuthAlert();
+  const resena = Boolean(window.phResenaPendiente);
+  document.getElementById('auth-modal').classList.toggle('para-resena', resena);
+  document.querySelector('#form-register [type="submit"]').textContent = resena ? 'ENVIAR MI RESEÑA' : 'CREAR MI CUENTA';
+  document.querySelector('#form-login [type="submit"]').textContent = resena ? 'ENTRAR Y ENVIAR MI RESEÑA' : 'ENTRAR A MI CUENTA';
 
   if (tab === 'register') {
     if (tabLogin) tabLogin.classList.remove('active');
@@ -244,6 +262,10 @@ function switchAuthTab(tab) {
     if (formLogin) formLogin.style.display = 'flex';
     if (title) title.textContent = 'INICIAR SESIÓN';
     if (subtitle) subtitle.textContent = 'Mira tus pedidos y usa tus descuentos de usuario.';
+  }
+  if (resena) {
+    if (title) title.textContent = 'ÚLTIMO PASO';
+    if (subtitle) subtitle.textContent = tab === 'register' ? 'Pon tu correo y una contraseña, y tu reseña se envía sola.' : 'Entra y tu reseña se envía sola.';
   }
 }
 
@@ -315,11 +337,12 @@ async function handleChangePassword(event) {
   if (res.success) form.reset();
 }
 
-// Si venía a dejar su reseña, se la abrimos; si no, su cuenta
+// Si ya había escrito su reseña, se manda sola; si no, su cuenta
 function despuesDeEntrar() {
   if (window.phResenaPendiente && typeof openReviewModal === 'function') {
     window.phResenaPendiente = false;
-    openReviewModal();
+    openReviewModal({ product: resenaProducto }); // si algo falla, aquí ve el motivo
+    submitReview();
   } else openAccountDrawer();
 }
 
@@ -536,6 +559,7 @@ function renderAccountOrders() {
             Consultar Estatus
           </a>
         </div>
+        ${!order.enLinea || order.pagado ? `<button type="button" class="rv-link" data-producto="${escHtml(((order.items || [])[0] || {}).name)}" onclick="closeAccountDrawer(); openReviewModal({ product: this.dataset.producto })">★ Dejar reseña de esta compra</button>` : ''}
       </div>
     `;
   }).join('');

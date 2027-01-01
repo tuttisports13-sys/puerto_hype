@@ -3675,12 +3675,20 @@ h1, h2, h3, h4, .font-heading {
           <span class="section-tag">HISTORIAS DE ÉXITO</span>
           <h2 class="section-title" style="margin: 0;">CLIENTES PUERTO HYPE</h2>
         </div>
-        <a href="javascript:void(0)" onclick="openReviewModal()" target="_blank" class="btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; padding: 10px 16px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-          Dejar una Reseña
-        </a>
+      </div>
+      <div class="rv-invita">
+        <div>
+          <b>¿Ya nos compraste?</b>
+          <span>Toca las estrellas y deja tu reseña en menos de un minuto.</span>
+        </div>
+        <div class="rv-stars" role="group" aria-label="Califica tu compra">
+          <button type="button" class="star" onclick="openReviewModal({ stars: 1 })" aria-label="Calificar con 1 estrella">★</button>
+          <button type="button" class="star" onclick="openReviewModal({ stars: 2 })" aria-label="Calificar con 2 estrellas">★</button>
+          <button type="button" class="star" onclick="openReviewModal({ stars: 3 })" aria-label="Calificar con 3 estrellas">★</button>
+          <button type="button" class="star" onclick="openReviewModal({ stars: 4 })" aria-label="Calificar con 4 estrellas">★</button>
+          <button type="button" class="star" onclick="openReviewModal({ stars: 5 })" aria-label="Calificar con 5 estrellas">★</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openReviewModal()">DEJAR RESEÑA</button>
       </div>
       
       <style>
@@ -3961,47 +3969,79 @@ h1, h2, h3, h4, .font-heading {
 </div>
 
 <!-- Review Modal: cualquier cliente puede opinar; se publica cuando la tienda la aprueba -->
-<div id="review-modal" class="qv-modal" onclick="if(event.target===this) closeReviewModal()">
-  <div class="qv-content rv-content" style="max-height: 90vh; overflow-y: auto;">
-    <button class="qv-close" onclick="closeReviewModal()" aria-label="Cerrar">&times;</button>
-    <h3 class="rv-title">DEJA TU RESEÑA</h3>
-    <p class="rv-info">¿Ya nos compraste? Cuéntanos qué tal, bueno o malo. Revisamos cada reseña antes de publicarla para que todas sean de clientes reales.</p>
+<div id="review-modal" class="qv-modal" role="dialog" aria-modal="true" aria-labelledby="rv-title" onclick="if(event.target===this) closeReviewModal()">
+  <div class="qv-content rv-content">
+    <button type="button" class="qv-close" onclick="closeReviewModal()" aria-label="Cerrar">&times;</button>
+    <h3 id="rv-title" class="rv-title">DEJA TU RESEÑA</h3>
+    <p class="rv-info">Cuéntanos qué tal, bueno o malo. La revisamos antes de publicarla.</p>
 
     <!-- campo trampa para bots: los humanos no lo ven -->
     <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;">
 
-    <label class="rv-label" for="review-name">Tu nombre</label>
-    <input type="text" id="review-name" class="rv-input" placeholder="Ej. Juan Pérez" maxlength="40">
+    <p id="review-product" class="rv-product" hidden></p>
 
-    <label class="rv-label">Calificación</label>
-    <div id="review-stars" class="rv-stars">
-      <span class="star" data-val="1" style="color: #ffd700;">★</span>
-      <span class="star" data-val="2" style="color: #ffd700;">★</span>
-      <span class="star" data-val="3" style="color: #ffd700;">★</span>
-      <span class="star" data-val="4" style="color: #ffd700;">★</span>
-      <span class="star" data-val="5" style="color: #ffd700;">★</span>
+    <div id="review-stars" class="rv-stars" role="group" aria-label="Calificación">
+      <button type="button" class="star" data-val="1" aria-label="1 estrella">★</button>
+      <button type="button" class="star" data-val="2" aria-label="2 estrellas">★</button>
+      <button type="button" class="star" data-val="3" aria-label="3 estrellas">★</button>
+      <button type="button" class="star" data-val="4" aria-label="4 estrellas">★</button>
+      <button type="button" class="star" data-val="5" aria-label="5 estrellas">★</button>
     </div>
+    <p id="review-stars-txt" class="rv-stars-txt" aria-live="polite">Toca las estrellas</p>
 
     <label class="rv-label" for="review-text">Tu opinión</label>
-    <textarea id="review-text" class="rv-input" rows="4" maxlength="600" placeholder="¿Qué te pareció tu pedido?"></textarea>
+    <div id="review-frases" class="rv-frases"></div>
+    <textarea id="review-text" class="rv-input" rows="3" maxlength="600" placeholder="Toca una frase o escribe la tuya"></textarea>
 
-    <label class="rv-label" for="review-image">Foto de tu producto (opcional)</label>
-    <input type="file" id="review-image" accept="image/*" class="rv-file">
+    <label class="rv-label" for="review-name">Tu nombre</label>
+    <input type="text" id="review-name" class="rv-input" placeholder="Ej. Juan Pérez" maxlength="40" autocomplete="name">
 
-    <button id="btn-submit-review" class="btn btn-primary rv-submit" onclick="submitReview()">ENVIAR RESEÑA</button>
+    <input type="file" id="review-image" accept="image/*" class="rv-file" aria-label="Foto de tu producto (opcional)">
+    <label for="review-image" class="rv-foto"><img id="review-foto-ver" alt="" hidden><span id="review-foto-txt">📷 Agregar foto (opcional)</span></label>
+
+    <p id="review-error" class="rv-error" role="alert" hidden></p>
+    <button type="button" id="btn-submit-review" class="btn btn-primary rv-submit" onclick="submitReview()">ENVIAR RESEÑA</button>
   </div>
 </div>
 <style>
   .rv-content { color: var(--text-primary); }
-  .rv-title { margin: 0 0 6px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+  .rv-title { margin: 0 0 6px; padding: 4px 44px 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
   .rv-info { text-align: center; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; margin: 0 0 6px; }
   .rv-label { display: block; margin-top: 14px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
   .rv-input { width: 100%; margin-top: 6px; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border-subtle); background: #fff; color: var(--text-primary); font-size: 16px; font-family: var(--font-body); }
   .rv-input:focus { outline: none; border-color: #000; }
   textarea.rv-input { resize: none; }
-  .rv-content { position: relative; }
-  .rv-stars { display: flex; gap: 10px; margin-top: 6px; font-size: 26px; cursor: pointer; }
-  .rv-file { width: 100%; margin-top: 6px; font-size: 0.85rem; color: var(--text-secondary); }
+  .qv-content.rv-content { position: relative; display: block; max-width: 480px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+  .rv-stars { display: flex; justify-content: center; gap: 2px; }
+  .rv-stars .star { width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #c4c8cf; font-size: 36px; line-height: 1; cursor: pointer; }
+  .rv-stars .star.on { color: #f59e0b; }
+  .rv-stars-txt { margin: 2px 0 0; text-align: center; font-size: 0.85rem; font-weight: 700; }
+  .rv-product { margin: 8px 0; text-align: center; font-size: 0.85rem; font-weight: 700; }
+  .rv-frases { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .rv-frases button { min-height: 40px; padding: 8px 13px; border: 1.5px solid #d1d5db; border-radius: 99px; background: #fff; color: #000; font: 600 .82rem var(--font-body); cursor: pointer; }
+  .rv-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .rv-foto { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; margin-top: 14px; padding: 8px; border: 1.5px dashed #9ca3af; border-radius: 10px; font-size: .88rem; font-weight: 700; cursor: pointer; }
+  .rv-file:focus-visible + .rv-foto { outline: 2px solid #000; outline-offset: 2px; }
+  .rv-foto img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+  .rv-foto img[hidden], .rv-product[hidden], .rv-error[hidden] { display: none; }
+  .rv-error { margin: 14px 0 0; color: #b91c1c; font-size: .85rem; font-weight: 700; text-align: center; }
+  .rv-invita { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 18px 20px; border: 1.5px solid #000; border-radius: var(--radius-lg); background: #fff; }
+  .rv-invita b { display: block; font-size: 1.1rem; }
+  .rv-invita span { color: var(--text-secondary); font-size: .88rem; }
+  .rv-link { display: block; width: 100%; min-height: 44px; border: 0; background: none; color: #000; font: 700 .85rem var(--font-body); text-decoration: underline; cursor: pointer; }
+  .order-card .rv-link { border-top: 1px solid var(--border-subtle); }
+  #testimonios { scroll-margin-top: 12px; }
+  .account-user-info, .account-user-text { min-width: 0; }
+  .account-user-info { flex: 1; }
+  .account-avatar, .account-header .btn-close-drawer { flex-shrink: 0; }
+  .account-user-text > * { overflow-wrap: anywhere; }
+  #auth-modal.para-resena .solo-cuenta { display: none; }
+  @media (max-width: 760px) {
+    .rv-invita { flex-direction: column; text-align: center; }
+    .rv-invita .btn { width: 100%; padding: 14px; }
+    .bottom-nav { padding-left: 2px; padding-right: 2px; }
+    .bottom-nav .nav-item { padding: 4px 2px; flex: 1 1 0; min-width: 0; font-size: .56rem; }
+  }
   .rv-submit { width: 100%; margin-top: 22px; padding: 15px; }
   .rv-verified { display: inline-block; line-height: 1.35; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: #ecfdf5; color: #047857; font-size: 0.7rem; font-weight: 800; }
   .rv-verified b { font-weight: 700; color: #065f46; }
@@ -4173,6 +4213,13 @@ h1, h2, h3, h4, .font-heading {
         </svg>
         <span>WhatsApp</span>
       </a>
+
+      <button type="button" class="nav-item" onclick="openReviewModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <polygon points="12 2.5 15 8.8 22 9.7 16.9 14.5 18.2 21.3 12 18 5.8 21.3 7.1 14.5 2 9.7 9 8.8"></polygon>
+        </svg>
+        <span>Reseña</span>
+      </button>
 
       <a href="#contacto" class="nav-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -4379,7 +4426,7 @@ h1, h2, h3, h4, .font-heading {
 
       <!-- Form Register -->
       <form id="form-register" class="auth-form" onsubmit="handleRegisterSubmit(event)" style="display: none;">
-        <div class="auth-form-group">
+        <div class="auth-form-group solo-cuenta">
           <label for="register-name">Tu nombre</label>
           <div class="auth-input-wrapper">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -4387,7 +4434,7 @@ h1, h2, h3, h4, .font-heading {
           </div>
         </div>
 
-        <div class="auth-form-group">
+        <div class="auth-form-group solo-cuenta">
           <label for="register-username">Nombre de Usuario (@usuario)</label>
           <div class="auth-input-wrapper">
             <span class="auth-input-prefix">@</span>
@@ -4426,9 +4473,9 @@ h1, h2, h3, h4, .font-heading {
     </div>
   </div>
 
-<script src="js/auth.js?v=1798700000"></script>
+<script src="js/auth.js?v=1798800000"></script>
 <script src="js/pixel.js?v=2"></script>
-<script src="js/app.js?v=1798700000"></script>
+<script src="js/app.js?v=1798800000"></script>
 <script src="js/checkout.js?v=14"></script>
 <script>
   // Textos editables desde el panel de admin (data/site_config.json)
@@ -4524,6 +4571,7 @@ h1, h2, h3, h4, .font-heading {
   </div>
 </div>
 <button id="qv-add-cart-btn" class="btn btn-primary" style="width: 100%; margin-top: 20px; margin-bottom: 15px; padding: 15px; font-weight: 800;" onclick="addToCartFromModal()">AGREGAR AL CARRITO</button>
+<button type="button" class="rv-link" onclick="resenaDeFicha()">★ ¿Ya lo tienes? Deja tu reseña</button>
 
     </div>
   </div>
