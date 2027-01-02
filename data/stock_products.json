@@ -372,12 +372,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_2.jpg",
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_3.jpg"
     ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
+    "sizes": ["M", "XL"],
     "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
     "soldOut": false,
     "hidden": false
@@ -397,12 +392,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_2.jpg",
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_3.jpg"
     ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
+    "sizes": ["M", "XL"],
     "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
     "soldOut": false,
     "hidden": false
@@ -422,12 +412,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_2.jpg",
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_3.jpg"
     ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
+    "sizes": ["M", "XL"],
     "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
     "soldOut": false,
     "hidden": false
@@ -524,7 +509,7 @@
       "M"
     ],
     "description": "",
-    "soldOut": false,
+    "soldOut": true,
     "hidden": false
   },
   {
@@ -2350,12 +2335,7 @@
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_3.jpg",
       "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926286401_4.jpg"
     ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
+    "sizes": ["M", "XL"],
     "description": "",
     "soldOut": false,
     "hidden": false,
