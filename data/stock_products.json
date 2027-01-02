@@ -618,6 +618,53 @@
     "hidden": false
   },
   {
+    "id": "stock-1798869141000",
+    "name": "Jersey Palmer 10 Chelsea Local 26/27",
+    "category": "sneakers",
+    "price": 600,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869141000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869141000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791936607146_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791936607146_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791936607146_2.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1798869141001",
+    "name": "Jersey Palmer 10 Chelsea Visita 26/27",
+    "category": "sneakers",
+    "price": 600,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869141001_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869141001_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798326000000_2.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
     "id": "stock-1797393193000",
     "name": "Jersey Olise Bayern Múnich Visita Manga Larga + Parche de Champions",
     "category": "sneakers",
