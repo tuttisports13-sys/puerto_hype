@@ -665,6 +665,52 @@
     "hidden": false
   },
   {
+    "id": "stock-1798869260000",
+    "name": "Jersey Haaland 9 Manchester City Local 26/27",
+    "category": "sneakers",
+    "price": 600,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869260000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869260000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "L"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
+    "id": "stock-1798869261000",
+    "name": "Jersey Cherki 10 Manchester City Local 26/27",
+    "category": "sneakers",
+    "price": 600,
+    "badge": "NUEVO",
+    "badgeType": "badge-hot",
+    "image": "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869261000_0.jpg",
+    "gallery": [
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1798869261000_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_0.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_1.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_2.jpg",
+      "https://raw.githubusercontent.com/tuttisports13-sys/puerto_hype/main/images/stock/stock_1791926413727_3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "L"
+    ],
+    "description": "Incluye nombre y número estampados en la espalda con la tipografía del equipo. La foto de la espalda es una muestra de cómo queda.",
+    "soldOut": false,
+    "hidden": false
+  },
+  {
     "id": "stock-1797393193000",
     "name": "Jersey Olise Bayern Múnich Visita Manga Larga + Parche de Champions",
     "category": "sneakers",
